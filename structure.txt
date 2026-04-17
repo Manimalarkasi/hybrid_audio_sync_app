@@ -1,0 +1,312 @@
+bluetooth_call_music/
+├── android/
+│   └── app/src/main/
+│       ├── AndroidManifest.xml
+│       └── kotlin/com/example/bluetoothcallmusic/
+│           ├── MainActivity.kt
+│           ├── AudioFocusService.kt
+│           └── CallDetectionReceiver.kt
+├── lib/
+│   ├── main.dart
+│   ├── models/
+│   │   ├── bluetooth_device.dart
+│   │   ├── app_call_state.dart
+│   │   └── audio_track.dart
+│   ├── services/
+│   │   ├── hybrid_audio_service.dart
+│   │   ├── bluetooth_manager.dart
+│   │   ├── call_detector.dart
+│   │   ├── notification_service.dart
+│   │   └── audio_player_service.dart
+│   ├── screens/
+│   │   ├── home_screen.dart
+│   │   ├── bluetooth_screen.dart
+│   │   ├── player_screen.dart
+│   │   └── call_screen.dart
+|   |   |__test_screen.dart
+│   └── widgets/
+│       ├── call_overlay.dart
+│       ├── volume_controller.dart
+│       └── device_tile.dart
+├── assets/
+│   └── audio/
+│       └── sample_music.mp3
+├── pubspec.yaml
+└── README.md
+
+
+flutter clean
+flutter pub get
+flutter device
+
+
+flutter clean
+cd android
+gradlew --stop
+gradlew clean
+cd ..
+flutter pub get
+flutter run -d 065373113D026495 -v
+flutter run -d 065373113D026495 -v
+
+X   flutter run -d 065373113D026495
+(no -v — faster & cleaner)
+
+flutter clean
+rd /s /q %USERPROFILE%\.gradle
+rd /s /q android\.gradle
+flutter pub get
+
+
+| Part                  | Meaning                                                   |
+| --------------------- | --------------------------------------------------------- |
+| `flutter run`         | Builds & runs the app on a device                         |
+| `-d 065373113D026495` | Target **specific Android device ID**                     |
+| `-v`                  | **Verbose mode** (shows full logs – useful for debugging) |
+
+
+delete these folders:
+android/app/.cxx
+android/.gradle
+build
+
+
+.apk file ie missing
+adb install android/app/build/outputs/flutter-apk/app-debug.apk  (or)
+adb install -r android/app/build/outputs/flutter-apk/app-debug.apk
+
+
+If you WANT a release APK (optional)
+flutter build apk --release
+and
+adb install android/app/build/outputs/flutter-apk/app-release.apk
+
+
+
+after any change the code
+
+
+Open the app manually (already installed)
+adb install android/app/build/outputs/flutter-apk/app-debug.apk
+adb install android/app/build/outputs/flutter-apk/app-debug.apk
+or
+flutter run -d 065373113D026495
+
+
+If Flutter run fails but APK exists
+
+adb shell monkey -p com.example.app_bluetooth_flu_d -c android.intent.category.LAUNCHER 1
+
+-----
+
+
+// dependencies {
+        // classpath ("com.android.tools.build:gradle:8.1.1")
+        // classpath ("org.jetbrains.kotlin:kotlin-gradle-plugin: 1.9.22")
+        // classpath ("com.android.tools.build:gradle: 8.3.2")
+        // classpath ("org.jetbrains.kotlin:kotlin-gradle-plugin: 1.9.22")
+   //  }
+
+android/settings.gradle.kts
+pluginManagement {
+    val flutterSdkPath =
+        run {
+            val properties = java.util.Properties()
+            file("local.properties").inputStream().use { properties.load(it) }
+            val flutterSdkPath = properties.getProperty("flutter.sdk")
+            require(flutterSdkPath != null) { "flutter.sdk not set in local.properties" }
+            flutterSdkPath
+        }
+
+    includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    // repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+plugins {
+    id("dev.flutter.flutter-plugin-loader") version "1.0.0"
+
+    // ✅ SAFE, DOWNLOADABLE, FLUTTER-COMPATIBLE
+    id("com.android.application") version "8.1.2" apply false
+    id("org.jetbrains.kotlin.android") version "1.9.10" apply false
+}
+
+rootProject.name = "app_bluetooth_flu"
+include(":app")
+---------------------------------------------------------------
+pluginManagement {
+    val flutterSdkPath = 
+    run{
+        val properties= java.util.Properties()
+        file("local.properties").inputStream().use {properties.load(it)}
+        val flutterSdkPath = properties.getProperty("flutter.sdk")
+        require(flutterSdkPath != null){"flutter.sdk not set in local.properties"}
+        flutterSdkPath
+        }
+        includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+        repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    // plugins {
+    // id("com.android.application") version "8.3.2" apply false
+    // id("org.jetbrains.kotlin.android") version "1.9.22" apply false
+    //     id("org.jetbrains.kotlin.jvm") version "1.7.20"
+    // // id("org.jetbrains.kotlin.kapt") version "1.8.22"
+    // id("com.android.library") version "8.3.2" apply false
+// }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    // repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // maven {
+            // url = uri(
+                // "${System.getenv("FLUTTER_ROOT") ?: file("../..").absolutePath}/bin/cache/artifacts/engine"
+            // )
+        // }
+
+    }
+}
+
+// rootProject.name = "app_bluetooth_flu"
+include(":app")
+--------------------------
+
+flutter config --jdk-dir "C:\Program Files\Eclipse Adoptium\jdk-17"
+flutter config --jdk-dir C:\Java\jdk-17
+
+flutter config --jdk-dir "C:\Program Files\Android\Android Studio\jbr"
+
+androig/build.gradle.kts
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath ("com.android.tools.build:gradle: 8.1.2")
+        classpath ("org.jetbrains.kotlin:kotlin-gradle-plugin: 1.9.10")
+        
+        }
+}
+//dependencyResolutionManagement {
+  //  repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    // repositories {
+       // google()
+        // mavenCentral()
+    // }
+// }
+
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// val newBuildDir: Directory =
+//     rootProject.layout.buildDirectory
+//         .dir("../../build")
+//         .get()
+// rootProject.layout.buildDirectory.value(newBuildDir)
+
+// subprojects {
+//     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
+//     project.layout.buildDirectory.value(newSubprojectBuildDir)
+// }
+// subprojects {
+//     project.evaluationDependsOn(":app")
+// }
+
+// tasks.register<Delete>("clean") {
+//     delete(rootProject.layout.buildDirectory)
+// }
+--------------------
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    // dependencies{
+        // classpath ("com.android.tools.build:gradle: 8.3.2")
+        // classpath ("org.jetbrains.kotlin:kotlin-gradle-plugin: 1.9.10")
+    // }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    }
+
+// tasks.register<Delete>("clean"){
+    // delete(rootProject.buildDir)
+// }
+
+
+C:\Program Files\Common Files\Oracle\Java\javapath i delete this path
+C:\Program Files\Java\jdk-17\bin
+C:\Program Files\Java\jdk-17\bin
+
+java = 17 important
+
+gradle = 7.6
+aGP =7.4.2
+kotlin = 1.7.10
+flutter - 3.22.3
+
+
+flutter = 3.38.3
+aGP = 8.1.1
+gradle = 8.0
+kotlin = 1.8.22
+
+
+
+//buildscript {
+    //repositories {
+      //  google()
+    //    mavenCentral()
+  //  }
+    // dependencies{
+        // classpath ("com.android.tools.build:gradle: 8.3.2")
+        // classpath ("org.jetbrains.kotlin:kotlin-gradle-plugin: 1.9.10")
+    // }
+//}
+
+//allprojects {
+    //repositories {
+    //    google()
+  //      mavenCentral()
+//    }
+//    }
+
+// tasks.register<Delete>("clean"){
+    // delete(rootProject.buildDir)
+// }
+// tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach{
+        // kotlinOptions.jvmTarget= "17"
+    // }
+
+
+

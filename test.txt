@@ -1,0 +1,231 @@
+Manimalar, I’ll show you **two advanced options**:
+
+1️⃣ **Using different firmware (system-level change)**
+2️⃣ **Using Android `AudioDeviceInfo` + `setPreferredDevice()`** (best method you can try in your app)
+
+The second method is safer and does **not require rooting**.
+
+---
+
+# 1️⃣ Changing Firmware (Only if Device Blocks A2DP)
+
+Some phones block **Bluetooth A2DP during GSM calls** in the firmware.
+
+That rule is inside Android audio policy files like:
+
+```text
+/system/etc/audio_policy.conf
+/system/etc/audio_policy_configuration.xml
+```
+
+These files decide:
+
+| Audio Type | Route                 |
+| ---------- | --------------------- |
+| Voice Call | Phone / Bluetooth HFP |
+| Media      | Bluetooth A2DP        |
+
+### To change this you would need:
+
+1. Unlock bootloader
+2. Root the device
+3. Modify audio policy file
+4. Reboot phone
+
+⚠️ This is **dangerous**:
+
+* Can brick the phone
+* Voids warranty
+* Not recommended for normal users
+
+So usually we **do NOT change firmware**.
+
+---
+
+# 2️⃣ Better Solution: Force Device Routing Using `AudioDeviceInfo`
+
+Android API **23+** allows selecting a specific audio output device.
+
+We can:
+
+| Audio | Device           |
+| ----- | ---------------- |
+| Call  | Phone earpiece   |
+| Song  | Bluetooth device |
+
+---
+
+# 3️⃣ Native Android Code
+
+Create a Kotlin helper class.
+
+`AudioRouter.kt`
+
+```kotlin
+package com.example.audio
+
+import android.content.Context
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
+import android.media.MediaPlayer
+
+class AudioRouter(private val context: Context) {
+
+    fun playMusicOnBluetooth(player: MediaPlayer) {
+
+        val audioManager =
+            context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+
+        val devices = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+
+        for (device in devices) {
+            if (device.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP) {
+                player.setPreferredDevice(device)
+                break
+            }
+        }
+    }
+
+    fun routeCallToPhone() {
+
+        val audioManager =
+            context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+
+        audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
+        audioManager.stopBluetoothSco()
+        audioManager.isBluetoothScoOn = false
+        audioManager.isSpeakerphoneOn = false
+    }
+}
+```
+
+---
+
+# 4️⃣ Flutter Integration (Platform Channel)
+
+Flutter cannot call `setPreferredDevice()` directly.
+You must call it through a **MethodChannel**.
+
+Example Flutter code:
+
+```dart
+import 'package:flutter/services.dart';
+
+class AudioRouter {
+  static const platform = MethodChannel("audio_router");
+
+  static Future<void> routeCallToPhone() async {
+    await platform.invokeMethod("routeCallToPhone");
+  }
+
+  static Future<void> playMusicBluetooth() async {
+    await platform.invokeMethod("playMusicBluetooth");
+  }
+}
+```
+
+---
+
+# 5️⃣ MainActivity Kotlin
+
+Add channel handler.
+
+```kotlin
+class MainActivity: FlutterActivity() {
+
+    private val CHANNEL = "audio_router"
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
+            .setMethodCallHandler { call, result ->
+
+                val router = AudioRouter(this)
+
+                when (call.method) {
+
+                    "routeCallToPhone" -> {
+                        router.routeCallToPhone()
+                        result.success(null)
+                    }
+
+                    "playMusicBluetooth" -> {
+                        // attach player here
+                        result.success(null)
+                    }
+
+                    else -> result.notImplemented()
+                }
+            }
+    }
+}
+```
+
+---
+
+# 6️⃣ App Flow
+
+Your app should work like this:
+
+```
+Bluetooth connected
+↓
+Music player screen → play song
+↓
+setPreferredDevice(Bluetooth A2DP)
+↓
+Song plays on Bluetooth
+↓
+Call screen → start call
+↓
+routeCallToPhone()
+↓
+Call audio → phone
+```
+
+Result:
+
+| Audio | Device    |
+| ----- | --------- |
+| Call  | Phone     |
+| Song  | Bluetooth |
+
+---
+
+# 7️⃣ Important Device Limitation
+
+Even with `setPreferredDevice()`:
+
+Some firmware still forces:
+
+```
+Call active → suspend A2DP
+```
+
+If that happens, the phone overrides your routing.
+
+This is common on some **MediaTek TECNO firmware**.
+
+---
+
+# 8️⃣ Best Testing Method
+
+Test with:
+
+* another Bluetooth speaker
+* another phone (Samsung / Pixel)
+
+If it works there, your code is correct and the limitation is the device firmware.
+
+---
+
+✅ **Summary**
+
+You can try:
+
+1️⃣ `AudioDeviceInfo` + `setPreferredDevice()`
+2️⃣ Force call to phone using `AudioManager`
+3️⃣ Play media on Bluetooth A2DP
+
+This is the **most advanced routing control available without modifying firmware**.

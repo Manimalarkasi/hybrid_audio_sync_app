@@ -1,0 +1,1315 @@
+
+I understand! The **default should be Phone earpiece**, and user can optionally switch to Bluetooth. Let me build this cleanly.
+
+## Flow
+```
+Call Starts → Phone Earpiece (default)
+                    ↓
+         User taps "Bluetooth" button
+                    ↓
+         Call switches to Bluetooth ✅
+```
+
+---
+
+### 1. Flutter UI — Clean Route Switcher
+
+```dart
+// call_screen.dart
+import 'package:flutter/material.dart';
+import 'audio_route_service.dart';
+
+class CallScreen extends StatefulWidget {
+  @override
+  _CallScreenState createState() => _CallScreenState();
+}
+
+class _CallScreenState extends State<CallScreen> {
+  // ✅ Default is PHONE
+  String _currentRoute = 'phone';
+  bool _isMuted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initDefaultRoute();
+  }
+
+  /// On call start → force route to phone earpiece
+  Future<void> _initDefaultRoute() async {
+    await AudioRouteService.setCallToPhone();
+    setState(() => _currentRoute = 'phone');
+  }
+
+  Future<void> _switchRoute(String route) async {
+    bool success = false;
+
+    if (route == 'phone') {
+      success = await AudioRouteService.setCallToPhone();
+    } else if (route == 'bluetooth') {
+      success = await AudioRouteService.setCallToBluetooth();
+    } else if (route == 'speaker') {
+      success = await AudioRouteService.setCallToSpeaker();
+    }
+
+    if (success) {
+      setState(() => _currentRoute = route);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF1565C0),
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildTopBar(),
+            _buildCallCard(),
+            const Spacer(),
+            _buildBottomButtons(),
+            const SizedBox(height: 32),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ─── Top Bar ───────────────────────────────────────────────
+  Widget _buildTopBar() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          const Text(
+            'Call Audio Control',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const Spacer(),
+          if (_currentRoute == 'bluetooth')
+            const Icon(Icons.bluetooth_audio, color: Colors.white),
+          const SizedBox(width: 8),
+          const Icon(Icons.phone, color: Colors.white),
+        ],
+      ),
+    );
+  }
+
+  // ─── Main Card ─────────────────────────────────────────────
+  Widget _buildCallCard() {
+    return Container(
+      margin: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.15),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Status
+          Row(
+            children: [
+              const Icon(Icons.phone_in_talk, color: Colors.white, size: 22),
+              const SizedBox(width: 8),
+              const Text(
+                'Call in Progress',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Spacer(),
+              _buildStatusBadge(),
+            ],
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            '🎵 Music continues on Bluetooth while call stays on phone',
+            style: TextStyle(color: Colors.white70, fontSize: 12),
+          ),
+
+          const SizedBox(height: 20),
+          const Text(
+            'Call Audio Route',
+            style: TextStyle(color: Colors.white70, fontSize: 13),
+          ),
+          const SizedBox(height: 10),
+
+          // ✅ Route Buttons
+          Row(
+            children: [
+              // Phone button (default selected)
+              Expanded(
+                child: _routeButton(
+                  route: 'phone',
+                  label: 'Phone',
+                  icon: Icons.phone_in_talk,
+                ),
+              ),
+              const SizedBox(width: 12),
+              // Bluetooth button
+              Expanded(
+                child: _routeButton(
+                  route: 'bluetooth',
+                  label: 'Bluetooth',
+                  icon: Icons.bluetooth_audio,
+                ),
+              ),
+              const SizedBox(width: 12),
+              // Speaker button
+              Expanded(
+                child: _routeButton(
+                  route: 'speaker',
+                  label: 'Speaker',
+                  icon: Icons.volume_up,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 20),
+
+          // Current route info
+          _buildRouteInfo(),
+        ],
+      ),
+    );
+  }
+
+  // ─── Route Button ──────────────────────────────────────────
+  Widget _routeButton({
+    required String route,
+    required String label,
+    required IconData icon,
+  }) {
+    final isSelected = _currentRoute == route;
+
+    return GestureDetector(
+      onTap: () => _switchRoute(route),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeInOut,
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: BoxDecoration(
+          color: isSelected ? Colors.white : Colors.white.withOpacity(0.15),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: isSelected ? Colors.white : Colors.white38,
+            width: isSelected ? 2 : 1,
+          ),
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.2),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  )
+                ]
+              : [],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              color: isSelected ? const Color(0xFF1565C0) : Colors.white,
+              size: 26,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              style: TextStyle(
+                color: isSelected ? const Color(0xFF1565C0) : Colors.white,
+                fontWeight:
+                    isSelected ? FontWeight.bold : FontWeight.normal,
+                fontSize: 12,
+              ),
+            ),
+            if (isSelected)
+              const Padding(
+                padding: EdgeInsets.only(top: 4),
+                child: Icon(Icons.check_circle,
+                    size: 14, color: Color(0xFF1565C0)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ─── Status Badge ──────────────────────────────────────────
+  Widget _buildStatusBadge() {
+    final label = switch (_currentRoute) {
+      'bluetooth' => '🎧 BT',
+      'speaker' => '🔊 SPK',
+      _ => '📱 Phone',
+    };
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white24,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(color: Colors.white, fontSize: 12),
+      ),
+    );
+  }
+
+  // ─── Route Info ────────────────────────────────────────────
+  Widget _buildRouteInfo() {
+    final info = switch (_currentRoute) {
+      'bluetooth' => (
+          Icons.bluetooth_audio,
+          'Call audio → Bluetooth device',
+          '🎵 Music also plays on Bluetooth'
+        ),
+      'speaker' => (
+          Icons.volume_up,
+          'Call audio → Loudspeaker',
+          '🎵 Music plays on Bluetooth'
+        ),
+      _ => (
+          Icons.phone_in_talk,
+          'Call audio → Phone earpiece',
+          '🎵 Music plays on Bluetooth'
+        ),
+    };
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.black26,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(info.$1, color: Colors.white70, size: 16),
+              const SizedBox(width: 8),
+              Text(
+                info.$2,
+                style: const TextStyle(color: Colors.white, fontSize: 13),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            info.$3,
+            style: const TextStyle(color: Colors.white60, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ─── Bottom Buttons ────────────────────────────────────────
+  Widget _buildBottomButtons() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: _actionButton(
+                  icon: _isMuted ? Icons.mic_off : Icons.mic,
+                  label: _isMuted ? 'Unmute' : 'Mute',
+                  onTap: () => setState(() => _isMuted = !_isMuted),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _actionButton(
+                  icon: Icons.dialpad,
+                  label: 'Keypad',
+                  onTap: () {},
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          // End Call
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              onPressed: () async {
+                // Reset to phone on call end
+                await AudioRouteService.setCallToPhone();
+                Navigator.pop(context);
+              },
+              icon: const Icon(Icons.call_end, color: Colors.white),
+              label: const Text(
+                'End Call',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _actionButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: BoxDecoration(
+          color: Colors.white.withOpacity(0.15),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: Colors.white24),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, color: Colors.white, size: 24),
+            const SizedBox(height: 4),
+            Text(label,
+                style:
+                    const TextStyle(color: Colors.white, fontSize: 12)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+---
+
+### 2. Android — Force Phone Earpiece on Start (Kotlin)
+
+```kotlin
+private fun routeCallToPhone() {
+    audioManager.apply {
+        mode = AudioManager.MODE_IN_CALL   // ✅ Active call mode
+        isBluetoothScoOn = false           // ✅ Disconnect Bluetooth SCO
+        stopBluetoothSco()                 // ✅ Stop SCO session
+        isSpeakerphoneOn = false           // ✅ Off speaker
+        // Result → routes to EARPIECE automatically
+    }
+}
+
+private fun routeCallToBluetooth() {
+    audioManager.apply {
+        mode = AudioManager.MODE_IN_CALL
+        isSpeakerphoneOn = false           // Off speaker first
+        startBluetoothSco()               // ✅ Start SCO for call
+        isBluetoothScoOn = true           // ✅ Enable Bluetooth call
+    }
+}
+```
+
+---
+
+## Default Behavior Summary
+I understand! The **default should be Phone earpiece**, and user can optionally switch to Bluetooth. Let me build this cleanly.
+
+## Flow
+```
+Call Starts → Phone Earpiece (default)
+                    ↓
+         User taps "Bluetooth" button
+                    ↓
+         Call switches to Bluetooth ✅
+```
+
+---
+
+### 1. Flutter UI — Clean Route Switcher
+
+```dart
+// call_screen.dart
+import 'package:flutter/material.dart';
+import 'audio_route_service.dart';
+
+class CallScreen extends StatefulWidget {
+  @override
+  _CallScreenState createState() => _CallScreenState();
+}
+
+class _CallScreenState extends State<CallScreen> {
+  // ✅ Default is PHONE
+  String _currentRoute = 'phone';
+  bool _isMuted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initDefaultRoute();
+  }
+
+  /// On call start → force route to phone earpiece
+  Future<void> _initDefaultRoute() async {
+    await AudioRouteService.setCallToPhone();
+    setState(() => _currentRoute = 'phone');
+  }
+
+  Future<void> _switchRoute(String route) async {
+    bool success = false;
+
+    if (route == 'phone') {
+      success = await AudioRouteService.setCallToPhone();
+    } else if (route == 'bluetooth') {
+      success = await AudioRouteService.setCallToBluetooth();
+    } else if (route == 'speaker') {
+      success = await AudioRouteService.setCallToSpeaker();
+    }
+
+    if (success) {
+      setState(() => _currentRoute = route);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF1565C0),
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildTopBar(),
+            _buildCallCard(),
+            const Spacer(),
+            _buildBottomButtons(),
+            const SizedBox(height: 32),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ─── Top Bar ───────────────────────────────────────────────
+  Widget _buildTopBar() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          const Text(
+            'Call Audio Control',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const Spacer(),
+          if (_currentRoute == 'bluetooth')
+            const Icon(Icons.bluetooth_audio, color: Colors.white),
+          const SizedBox(width: 8),
+          const Icon(Icons.phone, color: Colors.white),
+        ],
+      ),
+    );
+  }
+
+  // ─── Main Card ─────────────────────────────────────────────
+  Widget _buildCallCard() {
+    return Container(
+      margin: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.15),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Status
+          Row(
+            children: [
+              const Icon(Icons.phone_in_talk, color: Colors.white, size: 22),
+              const SizedBox(width: 8),
+              const Text(
+                'Call in Progress',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Spacer(),
+              _buildStatusBadge(),
+            ],
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            '🎵 Music continues on Bluetooth while call stays on phone',
+            style: TextStyle(color: Colors.white70, fontSize: 12),
+          ),
+
+          const SizedBox(height: 20),
+          const Text(
+            'Call Audio Route',
+            style: TextStyle(color: Colors.white70, fontSize: 13),
+          ),
+          const SizedBox(height: 10),
+
+          // ✅ Route Buttons
+          Row(
+            children: [
+              // Phone button (default selected)
+              Expanded(
+                child: _routeButton(
+                  route: 'phone',
+                  label: 'Phone',
+                  icon: Icons.phone_in_talk,
+                ),
+              ),
+              const SizedBox(width: 12),
+              // Bluetooth button
+              Expanded(
+                child: _routeButton(
+                  route: 'bluetooth',
+                  label: 'Bluetooth',
+                  icon: Icons.bluetooth_audio,
+                ),
+              ),
+              const SizedBox(width: 12),
+              // Speaker button
+              Expanded(
+                child: _routeButton(
+                  route: 'speaker',
+                  label: 'Speaker',
+                  icon: Icons.volume_up,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 20),
+
+          // Current route info
+          _buildRouteInfo(),
+        ],
+      ),
+    );
+  }
+
+  // ─── Route Button ──────────────────────────────────────────
+  Widget _routeButton({
+    required String route,
+    required String label,
+    required IconData icon,
+  }) {
+    final isSelected = _currentRoute == route;
+
+    return GestureDetector(
+      onTap: () => _switchRoute(route),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeInOut,
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: BoxDecoration(
+          color: isSelected ? Colors.white : Colors.white.withOpacity(0.15),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: isSelected ? Colors.white : Colors.white38,
+            width: isSelected ? 2 : 1,
+          ),
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.2),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  )
+                ]
+              : [],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              color: isSelected ? const Color(0xFF1565C0) : Colors.white,
+              size: 26,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              style: TextStyle(
+                color: isSelected ? const Color(0xFF1565C0) : Colors.white,
+                fontWeight:
+                    isSelected ? FontWeight.bold : FontWeight.normal,
+                fontSize: 12,
+              ),
+            ),
+            if (isSelected)
+              const Padding(
+                padding: EdgeInsets.only(top: 4),
+                child: Icon(Icons.check_circle,
+                    size: 14, color: Color(0xFF1565C0)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ─── Status Badge ──────────────────────────────────────────
+  Widget _buildStatusBadge() {
+    final label = switch (_currentRoute) {
+      'bluetooth' => '🎧 BT',
+      'speaker' => '🔊 SPK',
+      _ => '📱 Phone',
+    };
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white24,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(color: Colors.white, fontSize: 12),
+      ),
+    );
+  }
+
+  // ─── Route Info ────────────────────────────────────────────
+  Widget _buildRouteInfo() {
+    final info = switch (_currentRoute) {
+      'bluetooth' => (
+          Icons.bluetooth_audio,
+          'Call audio → Bluetooth device',
+          '🎵 Music also plays on Bluetooth'
+        ),
+      'speaker' => (
+          Icons.volume_up,
+          'Call audio → Loudspeaker',
+          '🎵 Music plays on Bluetooth'
+        ),
+      _ => (
+          Icons.phone_in_talk,
+          'Call audio → Phone earpiece',
+          '🎵 Music plays on Bluetooth'
+        ),
+    };
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.black26,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(info.$1, color: Colors.white70, size: 16),
+              const SizedBox(width: 8),
+              Text(
+                info.$2,
+                style: const TextStyle(color: Colors.white, fontSize: 13),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            info.$3,
+            style: const TextStyle(color: Colors.white60, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ─── Bottom Buttons ────────────────────────────────────────
+  Widget _buildBottomButtons() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: _actionButton(
+                  icon: _isMuted ? Icons.mic_off : Icons.mic,
+                  label: _isMuted ? 'Unmute' : 'Mute',
+                  onTap: () => setState(() => _isMuted = !_isMuted),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _actionButton(
+                  icon: Icons.dialpad,
+                  label: 'Keypad',
+                  onTap: () {},
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          // End Call
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              onPressed: () async {
+                // Reset to phone on call end
+                await AudioRouteService.setCallToPhone();
+                Navigator.pop(context);
+              },
+              icon: const Icon(Icons.call_end, color: Colors.white),
+              label: const Text(
+                'End Call',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _actionButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: BoxDecoration(
+          color: Colors.white.withOpacity(0.15),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: Colors.white24),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, color: Colors.white, size: 24),
+            const SizedBox(height: 4),
+            Text(label,
+                style:
+                    const TextStyle(color: Colors.white, fontSize: 12)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+---
+
+### 2. Android — Force Phone Earpiece on Start (Kotlin)
+
+```kotlin
+private fun routeCallToPhone() {
+    audioManager.apply {
+        mode = AudioManager.MODE_IN_CALL   // ✅ Active call mode
+        isBluetoothScoOn = false           // ✅ Disconnect Bluetooth SCO
+        stopBluetoothSco()                 // ✅ Stop SCO session
+        isSpeakerphoneOn = false           // ✅ Off speaker
+        // Result → routes to EARPIECE automatically
+    }
+}
+
+private fun routeCallToBluetooth() {
+    audioManager.apply {
+        mode = AudioManager.MODE_IN_CALL
+        isSpeakerphoneOn = false           // Off speaker first
+        startBluetoothSco()               // ✅ Start SCO for call
+        isBluetoothScoOn = true           // ✅ Enable Bluetooth call
+    }
+}
+```
+
+---
+
+## Default Behavior Summary
+
+| Event | Route |
+|---|---|
+| Call starts | 📱 Phone earpiece (forced) |
+| Tap Bluetooth | 🎧 Bluetooth SCO |
+| Tap Phone | 📱 Back to earpiece |
+| Tap Speaker | 🔊 Loudspeaker |
+| Call ends | 📱 Reset to phone |
+
+The **Phone button is selected by default** on call start, and Bluetooth only activates when the user explicitly taps it. Would you like me to add anything else like volume sliders or auto-detect Bluetooth connection?I understand! The **default should be Phone earpiece**, and user can optionally switch to Bluetooth. Let me build this cleanly.
+
+## Flow
+```
+Call Starts → Phone Earpiece (default)
+                    ↓
+         User taps "Bluetooth" button
+                    ↓
+         Call switches to Bluetooth ✅
+```
+
+---
+
+### 1. Flutter UI — Clean Route Switcher
+
+```dart
+// call_screen.dart
+import 'package:flutter/material.dart';
+import 'audio_route_service.dart';
+
+class CallScreen extends StatefulWidget {
+  @override
+  _CallScreenState createState() => _CallScreenState();
+}
+
+class _CallScreenState extends State<CallScreen> {
+  // ✅ Default is PHONE
+  String _currentRoute = 'phone';
+  bool _isMuted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initDefaultRoute();
+  }
+
+  /// On call start → force route to phone earpiece
+  Future<void> _initDefaultRoute() async {
+    await AudioRouteService.setCallToPhone();
+    setState(() => _currentRoute = 'phone');
+  }
+
+  Future<void> _switchRoute(String route) async {
+    bool success = false;
+
+    if (route == 'phone') {
+      success = await AudioRouteService.setCallToPhone();
+    } else if (route == 'bluetooth') {
+      success = await AudioRouteService.setCallToBluetooth();
+    } else if (route == 'speaker') {
+      success = await AudioRouteService.setCallToSpeaker();
+    }
+
+    if (success) {
+      setState(() => _currentRoute = route);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF1565C0),
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildTopBar(),
+            _buildCallCard(),
+            const Spacer(),
+            _buildBottomButtons(),
+            const SizedBox(height: 32),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ─── Top Bar ───────────────────────────────────────────────
+  Widget _buildTopBar() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          const Text(
+            'Call Audio Control',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const Spacer(),
+          if (_currentRoute == 'bluetooth')
+            const Icon(Icons.bluetooth_audio, color: Colors.white),
+          const SizedBox(width: 8),
+          const Icon(Icons.phone, color: Colors.white),
+        ],
+      ),
+    );
+  }
+
+  // ─── Main Card ─────────────────────────────────────────────
+  Widget _buildCallCard() {
+    return Container(
+      margin: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.15),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Status
+          Row(
+            children: [
+              const Icon(Icons.phone_in_talk, color: Colors.white, size: 22),
+              const SizedBox(width: 8),
+              const Text(
+                'Call in Progress',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Spacer(),
+              _buildStatusBadge(),
+            ],
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            '🎵 Music continues on Bluetooth while call stays on phone',
+            style: TextStyle(color: Colors.white70, fontSize: 12),
+          ),
+
+          const SizedBox(height: 20),
+          const Text(
+            'Call Audio Route',
+            style: TextStyle(color: Colors.white70, fontSize: 13),
+          ),
+          const SizedBox(height: 10),
+
+          // ✅ Route Buttons
+          Row(
+            children: [
+              // Phone button (default selected)
+              Expanded(
+                child: _routeButton(
+                  route: 'phone',
+                  label: 'Phone',
+                  icon: Icons.phone_in_talk,
+                ),
+              ),
+              const SizedBox(width: 12),
+              // Bluetooth button
+              Expanded(
+                child: _routeButton(
+                  route: 'bluetooth',
+                  label: 'Bluetooth',
+                  icon: Icons.bluetooth_audio,
+                ),
+              ),
+              const SizedBox(width: 12),
+              // Speaker button
+              Expanded(
+                child: _routeButton(
+                  route: 'speaker',
+                  label: 'Speaker',
+                  icon: Icons.volume_up,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 20),
+
+          // Current route info
+          _buildRouteInfo(),
+        ],
+      ),
+    );
+  }
+
+  // ─── Route Button ──────────────────────────────────────────
+  Widget _routeButton({
+    required String route,
+    required String label,
+    required IconData icon,
+  }) {
+    final isSelected = _currentRoute == route;
+
+    return GestureDetector(
+      onTap: () => _switchRoute(route),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeInOut,
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: BoxDecoration(
+          color: isSelected ? Colors.white : Colors.white.withOpacity(0.15),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: isSelected ? Colors.white : Colors.white38,
+            width: isSelected ? 2 : 1,
+          ),
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.2),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  )
+                ]
+              : [],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              color: isSelected ? const Color(0xFF1565C0) : Colors.white,
+              size: 26,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              style: TextStyle(
+                color: isSelected ? const Color(0xFF1565C0) : Colors.white,
+                fontWeight:
+                    isSelected ? FontWeight.bold : FontWeight.normal,
+                fontSize: 12,
+              ),
+            ),
+            if (isSelected)
+              const Padding(
+                padding: EdgeInsets.only(top: 4),
+                child: Icon(Icons.check_circle,
+                    size: 14, color: Color(0xFF1565C0)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ─── Status Badge ──────────────────────────────────────────
+  Widget _buildStatusBadge() {
+    final label = switch (_currentRoute) {
+      'bluetooth' => '🎧 BT',
+      'speaker' => '🔊 SPK',
+      _ => '📱 Phone',
+    };
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white24,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(color: Colors.white, fontSize: 12),
+      ),
+    );
+  }
+
+  // ─── Route Info ────────────────────────────────────────────
+  Widget _buildRouteInfo() {
+    final info = switch (_currentRoute) {
+      'bluetooth' => (
+          Icons.bluetooth_audio,
+          'Call audio → Bluetooth device',
+          '🎵 Music also plays on Bluetooth'
+        ),
+      'speaker' => (
+          Icons.volume_up,
+          'Call audio → Loudspeaker',
+          '🎵 Music plays on Bluetooth'
+        ),
+      _ => (
+          Icons.phone_in_talk,
+          'Call audio → Phone earpiece',
+          '🎵 Music plays on Bluetooth'
+        ),
+    };
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.black26,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(info.$1, color: Colors.white70, size: 16),
+              const SizedBox(width: 8),
+              Text(
+                info.$2,
+                style: const TextStyle(color: Colors.white, fontSize: 13),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            info.$3,
+            style: const TextStyle(color: Colors.white60, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ─── Bottom Buttons ────────────────────────────────────────
+  Widget _buildBottomButtons() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: _actionButton(
+                  icon: _isMuted ? Icons.mic_off : Icons.mic,
+                  label: _isMuted ? 'Unmute' : 'Mute',
+                  onTap: () => setState(() => _isMuted = !_isMuted),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _actionButton(
+                  icon: Icons.dialpad,
+                  label: 'Keypad',
+                  onTap: () {},
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          // End Call
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              onPressed: () async {
+                // Reset to phone on call end
+                await AudioRouteService.setCallToPhone();
+                Navigator.pop(context);
+              },
+              icon: const Icon(Icons.call_end, color: Colors.white),
+              label: const Text(
+                'End Call',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _actionButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: BoxDecoration(
+          color: Colors.white.withOpacity(0.15),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: Colors.white24),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, color: Colors.white, size: 24),
+            const SizedBox(height: 4),
+            Text(label,
+                style:
+                    const TextStyle(color: Colors.white, fontSize: 12)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+---
+
+### 2. Android — Force Phone Earpiece on Start (Kotlin)
+
+```kotlin
+private fun routeCallToPhone() {
+    audioManager.apply {
+        mode = AudioManager.MODE_IN_CALL   // ✅ Active call mode
+        isBluetoothScoOn = false           // ✅ Disconnect Bluetooth SCO
+        stopBluetoothSco()                 // ✅ Stop SCO session
+        isSpeakerphoneOn = false           // ✅ Off speaker
+        // Result → routes to EARPIECE automatically
+    }
+}
+
+private fun routeCallToBluetooth() {
+    audioManager.apply {
+        mode = AudioManager.MODE_IN_CALL
+        isSpeakerphoneOn = false           // Off speaker first
+        startBluetoothSco()               // ✅ Start SCO for call
+        isBluetoothScoOn = true           // ✅ Enable Bluetooth call
+    }
+}
+```
+
+---
+
+## Default Behavior Summary
+
+| Event | Route |
+|---|---|
+| Call starts | 📱 Phone earpiece (forced) |
+| Tap Bluetooth | 🎧 Bluetooth SCO |
+| Tap Phone | 📱 Back to earpiece |
+| Tap Speaker | 🔊 Loudspeaker |
+| Call ends | 📱 Reset to phone |
+
+The **Phone button is selected by default** on call start, and Bluetooth only activates when the user explicitly taps it. Would you like me to add anything else like volume sliders or auto-detect Bluetooth connection?
+|---|---|
+| Call starts | 📱 Phone earpiece (forced) |
+| Tap Bluetooth | 🎧 Bluetooth SCO |
+| Tap Phone | 📱 Back to earpiece |
+| Tap Speaker | 🔊 Loudspeaker |
+| Call ends | 📱 Reset to phone |
+
+The **Phone button is selected by default** on call start, and Bluetooth only activates when the user explicitly taps it. Would you like me to add anything else like volume sliders or auto-detect Bluetooth connection?

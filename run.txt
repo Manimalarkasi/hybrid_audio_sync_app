@@ -1,0 +1,91 @@
+ gradle -> 8.14
+ AGP -> 8.11.1
+ kotlin  -> 2.2.20
+ compile SDk -> 36 (in app/build.dardle.kts)
+ minSdk = flutter.minSdkVersion (23)
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0.0"
+ 
+ 
+ ndkVersion = "27.0.12077973" 
+
+ flutter ->  8.38.7
+
+
+
+ 
+  
+ flutter create .
+flutter install  
+
+java --version   
+flutter --version
+flutter --version
+ flutter doctor -v 
+
+flutter clean
+ flutter pub get
+flutter devices
+
+
+ taskkill /F /IM gradle.exe   
+ taskkill /F /IM dart.exe
+  taskkill /F /IM cmake.exe 
+ taskkill /F /IM ninja.exe 
+  taskkill /F /IM java.exe 
+   taskkill /F /IM demon.exe 
+   taskkill /F /IM javaw.exe
+    taskkill /F /IM kotlin-demon.exe 
+ taskkill /F /IM kotlin-demon.exe 
+
+    flutter run -d android
+flutter run -d 065373113D026495 -v 
+ flutter run -d RZCW81Z56XB -v 
+
+ adb devices adb devices
+ adb install build/app/outputs/flutter-apk/app-debug.apk
+  adb install -r "build\app\outputs\flutter-apk\app-debug.apk" 
+adb -s 065373113D026495 install -r build\app\outputs\flutter-apk\app-debug.apk 
+
+
+
+
+
+flutter clean
+cd android
+gradlew --stop
+gradlew clean
+cd ..
+flutter pub get
+flutter run -d 065373113D026495 -v
+flutter run -d 065373113D026495 -v
+
+X   flutter run -d 065373113D026495
+(no -v — faster & cleaner)
+
+flutter clean
+rd /s /q %USERPROFILE%\.gradle
+rd /s /q android\.gradle
+flutter pub get
+
+
+| Part                  | Meaning                                                   |
+| --------------------- | --------------------------------------------------------- |
+| `flutter run`         | Builds & runs the app on a device                         |
+| `-d 065373113D026495` | Target **specific Android device ID**                     |
+| `-v`                  | **Verbose mode** (shows full logs – useful for debugging) |
+
+
+
+.apk file ie missing
+adb install android/app/build/outputs/flutter-apk/app-debug.apk  (or)
+adb install -r android/app/build/outputs/flutter-apk/app-debug.apk
+
+
+Open the app manually (already installed)
+adb install android/app/build/outputs/flutter-apk/app-debug.apk
+adb install android/app/build/outputs/flutter-apk/app-debug.apk
+or
+flutter run -d 065373113D026495
+

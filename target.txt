@@ -1,0 +1,167 @@
+Manimalar, I understand your scenario clearly now.
+You have **two screens inside the same Flutter app**:
+
+* 🎵 **Music Player Screen** → plays song to **Bluetooth speaker**
+* 📞 **Call Screen** → makes **real SIM call**
+* You want **both to run at the same time**:
+
+  * Call → **Phone (earpiece)**
+  * Song → **Bluetooth device**
+  * No interruption.
+
+I will give the **correct architecture + code**, but I must also be honest:
+For **real SIM calls**, Android’s telecom system controls audio routing. We can **force the call to phone**, but **Bluetooth music may still be suspended by the device firmware** (common on many TECNO/MediaTek phones). The code below is the **maximum correct solution** Android allows.
+
+---
+
+# 1️⃣ Android Native: Force Call Audio to Phone
+
+Create a Kotlin class to control the call audio route.
+
+`AudioRouteManager.kt`
+
+```kotlin
+package com.example.audio
+
+import android.content.Context
+import android.media.AudioManager
+
+class AudioRouteManager(private val context: Context) {
+
+    fun routeCallToPhone() {
+        val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+
+        // Set communication mode for call
+        audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
+
+        // Disable Bluetooth call audio (HFP)
+        audioManager.stopBluetoothSco()
+        audioManager.isBluetoothScoOn = false
+
+        // Force call to phone earpiece
+        audioManager.isSpeakerphoneOn = false
+    }
+
+    fun resetAudio() {
+        val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        audioManager.mode = AudioManager.MODE_NORMAL
+    }
+}
+```
+
+Call `routeCallToPhone()` **when the call starts**.
+
+---
+
+# 2️⃣ Flutter: Configure Music Audio (Bluetooth)
+
+Your **music player screen** must mark audio as **MEDIA**.
+
+```dart
+import 'package:audio_session/audio_session.dart';
+
+Future<void> configureMusicAudio() async {
+  final session = await AudioSession.instance;
+
+  await session.configure(
+    AudioSessionConfiguration(
+      androidAudioAttributes: const AndroidAudioAttributes(
+        usage: AndroidAudioUsage.media,
+        contentType: AndroidAudioContentType.music,
+      ),
+      androidAudioFocusGainType:
+          AndroidAudioFocusGainType.gainTransientMayDuck,
+    ),
+  );
+
+  await session.setActive(true);
+}
+```
+
+This tells Android:
+
+| Audio | Type  | Route          |
+| ----- | ----- | -------------- |
+| Song  | MEDIA | Bluetooth A2DP |
+
+---
+
+# 3️⃣ Flutter: Configure Call Audio
+
+When opening the **call screen**:
+
+```dart
+Future<void> configureCallAudio() async {
+  final session = await AudioSession.instance;
+
+  await session.configure(
+    AudioSessionConfiguration(
+      androidAudioAttributes: const AndroidAudioAttributes(
+        usage: AndroidAudioUsage.voiceCommunication,
+        contentType: AndroidAudioContentType.speech,
+      ),
+      androidAudioFocusGainType: AndroidAudioFocusGainType.gain,
+    ),
+  );
+
+  await session.setActive(true);
+}
+```
+
+This marks the call stream as **communication audio**.
+
+---
+
+# 4️⃣ Correct Flow Inside the App
+
+Your app should follow this order:
+
+```
+1️⃣ Connect Bluetooth device
+2️⃣ Open Music Player Screen
+3️⃣ configureMusicAudio()
+4️⃣ Play song → Bluetooth
+
+5️⃣ Open Call Screen
+6️⃣ configureCallAudio()
+7️⃣ routeCallToPhone() (native Android)
+8️⃣ Make SIM call
+```
+
+Expected routing:
+
+| Audio   | Route             |
+| ------- | ----------------- |
+| 📞 Call | Phone earpiece    |
+| 🎵 Song | Bluetooth speaker |
+
+---
+
+# ⚠️ Important Hardware Limitation
+
+If during testing:
+
+* Music **stops when call starts**
+* Music **moves to phone speaker**
+
+then your phone’s firmware is **suspending A2DP during GSM calls**.
+
+This is common on many **TECNO Android 10 devices** and cannot be overridden by apps.
+
+---
+
+# ✔️ Best Possible Result
+
+If the device allows concurrent audio:
+
+* Call → phone
+* Song → Bluetooth
+* Both work simultaneously.
+
+If the device firmware blocks it:
+
+* Both streams will route to phone.
+
+---
+
+✅ If you want, I can also show a **more advanced workaround using Android AudioPolicy + media routing** that sometimes works on MediaTek devices.

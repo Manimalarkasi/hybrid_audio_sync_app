@@ -1,0 +1,352 @@
+Manimalar, below is a **simple but complete Flutter project structure** for your goal:
+
+> 📞 Real SIM Call → Phone
+> 🎵 Song → Bluetooth (A2DP)
+> Both controlled inside the same Flutter app
+
+This structure separates **UI, audio routing, and native Android control** so it is easier to implement and debug.
+
+---
+
+# 📁 Project Structure
+
+```text
+dual_audio_routing_app/
+│
+├── lib/
+│   │
+│   ├── main.dart
+│   │
+│   ├── screens/
+│   │     ├── music_player_screen.dart
+│   │     └── call_screen.dart
+│   │
+│   ├── services/
+│   │     ├── audio_router.dart
+│   │     ├── music_service.dart
+│   │     └── call_service.dart
+│   │
+│   └── utils/
+│         └── audio_session_manager.dart
+│
+├── android/
+│   └── app/src/main/kotlin/com/example/app/
+│         ├── MainActivity.kt
+│         └── AudioRouter.kt
+│
+└── pubspec.yaml
+```
+
+---
+
+# 1️⃣ `pubspec.yaml`
+
+Add required packages:
+
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+
+  audioplayers: ^5.2.1
+  audio_session: ^0.1.16
+  permission_handler: ^11.3.0
+```
+
+---
+
+# 2️⃣ `main.dart`
+
+App entry point.
+
+```dart
+import 'package:flutter/material.dart';
+import 'screens/music_player_screen.dart';
+import 'screens/call_screen.dart';
+
+void main() {
+  runApp(const DualAudioApp());
+}
+
+class DualAudioApp extends StatelessWidget {
+  const DualAudioApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Dual Audio Routing',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: const MusicPlayerScreen(),
+    );
+  }
+}
+```
+
+---
+
+# 3️⃣ Music Player Screen
+
+`music_player_screen.dart`
+
+```dart
+import 'package:flutter/material.dart';
+import '../services/music_service.dart';
+
+class MusicPlayerScreen extends StatelessWidget {
+  const MusicPlayerScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Music Player")),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () async {
+            await MusicService.playSong();
+          },
+          child: const Text("Play Song on Bluetooth"),
+        ),
+      ),
+    );
+  }
+}
+```
+
+---
+
+# 4️⃣ Call Screen
+
+`call_screen.dart`
+
+```dart
+import 'package:flutter/material.dart';
+import '../services/call_service.dart';
+
+class CallScreen extends StatelessWidget {
+  const CallScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Call Screen")),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () async {
+            await CallService.makeCall("9876543210");
+          },
+          child: const Text("Make Call"),
+        ),
+      ),
+    );
+  }
+}
+```
+
+---
+
+# 5️⃣ Music Service
+
+`music_service.dart`
+
+```dart
+import 'package:audioplayers/audioplayers.dart';
+import '../utils/audio_session_manager.dart';
+import 'audio_router.dart';
+
+class MusicService {
+  static final AudioPlayer _player = AudioPlayer();
+
+  static Future<void> playSong() async {
+
+    await AudioSessionManager.configureMusic();
+
+    await AudioRouter.routeMusicBluetooth();
+
+    await _player.play(
+      UrlSource(
+        "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      ),
+    );
+  }
+}
+```
+
+---
+
+# 6️⃣ Call Service
+
+`call_service.dart`
+
+```dart
+import 'package:url_launcher/url_launcher.dart';
+import 'audio_router.dart';
+
+class CallService {
+
+  static Future<void> makeCall(String number) async {
+
+    await AudioRouter.routeCallPhone();
+
+    final Uri uri = Uri.parse("tel:$number");
+
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
+    }
+  }
+}
+```
+
+---
+
+# 7️⃣ Audio Session Manager
+
+`audio_session_manager.dart`
+
+```dart
+import 'package:audio_session/audio_session.dart';
+
+class AudioSessionManager {
+
+  static Future<void> configureMusic() async {
+    final session = await AudioSession.instance;
+
+    await session.configure(
+      AudioSessionConfiguration(
+        androidAudioAttributes: const AndroidAudioAttributes(
+          usage: AndroidAudioUsage.media,
+          contentType: AndroidAudioContentType.music,
+        ),
+        androidAudioFocusGainType:
+            AndroidAudioFocusGainType.gainTransientMayDuck,
+      ),
+    );
+  }
+}
+```
+
+---
+
+# 8️⃣ Flutter ↔ Android Bridge
+
+`audio_router.dart`
+
+```dart
+import 'package:flutter/services.dart';
+
+class AudioRouter {
+
+  static const MethodChannel _channel =
+      MethodChannel("dual_audio_router");
+
+  static Future<void> routeCallPhone() async {
+    await _channel.invokeMethod("routeCallPhone");
+  }
+
+  static Future<void> routeMusicBluetooth() async {
+    await _channel.invokeMethod("routeMusicBluetooth");
+  }
+}
+```
+
+---
+
+# 9️⃣ Android Native Router
+
+`AudioRouter.kt`
+
+```kotlin
+package com.example.app
+
+import android.content.Context
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
+
+class AudioRouter(private val context: Context) {
+
+    fun routeCallPhone() {
+
+        val audioManager =
+            context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+
+        audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
+        audioManager.stopBluetoothSco()
+        audioManager.isBluetoothScoOn = false
+        audioManager.isSpeakerphoneOn = false
+    }
+
+    fun getBluetoothDevice(): AudioDeviceInfo? {
+
+        val audioManager =
+            context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+
+        val devices = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+
+        for (device in devices) {
+            if (device.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP) {
+                return device
+            }
+        }
+
+        return null
+    }
+}
+```
+
+---
+
+# 🔟 `MainActivity.kt`
+
+```kotlin
+class MainActivity: FlutterActivity() {
+
+    private val CHANNEL = "dual_audio_router"
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+
+        super.configureFlutterEngine(flutterEngine)
+
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            CHANNEL
+        ).setMethodCallHandler { call, result ->
+
+            val router = AudioRouter(this)
+
+            when (call.method) {
+
+                "routeCallPhone" -> {
+                    router.routeCallPhone()
+                    result.success(null)
+                }
+
+                "routeMusicBluetooth" -> {
+                    result.success(null)
+                }
+
+                else -> result.notImplemented()
+            }
+        }
+    }
+}
+```
+
+---
+
+# 🧪 How to Test
+
+1️⃣ Connect Bluetooth speaker
+2️⃣ Open **Music Player Screen** → play song
+3️⃣ Open **Call Screen** → make call
+
+Expected:
+
+| Audio | Device    |
+| ----- | --------- |
+| Call  | Phone     |
+| Song  | Bluetooth |
+
+---
+
+# ⚠️ Important Reminder
+
+If the phone firmware suspends **Bluetooth A2DP during GSM calls**, both streams will still move to phone. This is controlled by the device audio policy.

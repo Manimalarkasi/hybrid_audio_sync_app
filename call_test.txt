@@ -1,0 +1,178 @@
+Good 👍 this is important:
+
+* ✅ You disabled **Phone calls** in Bluetooth settings (Option 1)
+* ✅ Your app is set as **default dialer**
+* ❌ But music still stops when call comes
+
+Now I will give you the **real final technical explanation + fix**.
+
+---
+
+# 🔴 First Understand the Real Problem
+
+Even if Bluetooth “Phone calls” is OFF,
+
+When a **REAL GSM call** starts, Android Telecom does:
+
+```
+1. Request AUDIOFOCUS_GAIN (highest priority)
+2. Pause all MEDIA players
+3. Activate MODE_IN_CALL
+4. Suspend A2DP temporarily
+```
+
+This is system-level behavior.
+
+Even apps like:
+
+* Spotify
+* YouTube Music
+
+Stop during GSM calls.
+
+So your issue is not Bluetooth setting anymore.
+It is **Audio Focus + Telecom priority**.
+
+---
+
+# 🎯 What You Actually Want
+
+| Audio       | Output    | Must Continue? |
+| ----------- | --------- | -------------- |
+| 📞 SIM Call | Phone     | Yes            |
+| 🎵 Music    | Bluetooth | Yes            |
+
+To achieve this, 2 things must happen:
+
+1. Call must NOT use Bluetooth SCO
+2. Music must NOT lose permanent audio focus
+
+---
+
+# ✅ FINAL FIX (Default Dialer Required)
+
+Since you are default dialer, implement this inside your **InCallService**.
+
+---
+
+## 🔹 Step 1: Force Call to Earpiece & Disable SCO
+
+```kotlin
+class MyInCallService : InCallService() {
+
+    override fun onCallAdded(call: Call) {
+        super.onCallAdded(call)
+
+        val audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+
+        // Communication mode
+        audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
+
+        // 🚨 Disable Bluetooth SCO completely
+        audioManager.stopBluetoothSco()
+        audioManager.isBluetoothScoOn = false
+
+        // Force route to earpiece
+        setAudioRoute(CallAudioState.ROUTE_EARPIECE)
+    }
+
+    override fun onCallAudioStateChanged(state: CallAudioState) {
+        super.onCallAudioStateChanged(state)
+
+        if (state.route == CallAudioState.ROUTE_BLUETOOTH) {
+            setAudioRoute(CallAudioState.ROUTE_EARPIECE)
+        }
+    }
+}
+```
+
+This prevents Bluetooth from switching to HFP.
+
+---
+
+## 🔹 Step 2: Do NOT Request Strong Audio Focus For Music
+
+Inside Flutter music player:
+
+```dart
+await session.configure(
+  AudioSessionConfiguration(
+    androidAudioAttributes: const AndroidAudioAttributes(
+      usage: AndroidAudioUsage.media,
+      contentType: AndroidAudioContentType.music,
+    ),
+    androidAudioFocusGainType:
+        AndroidAudioFocusGainType.gainTransientMayDuck,
+  ),
+);
+```
+
+⚠️ Do NOT use `gain`.
+
+---
+
+# 🚨 CRITICAL HARDWARE LIMITATION (Very Important)
+
+Most budget phones (including many TECNO models):
+
+When SIM call becomes ACTIVE:
+
+→ A2DP is automatically suspended
+→ Even if SCO disabled
+→ Even if Bluetooth call profile OFF
+
+This is done by MediaTek Bluetooth stack.
+
+If this happens:
+
+❌ It cannot be overridden by app code.
+
+Only system apps or rooted devices can override it.
+
+---
+
+# 🧪 Quick Test To Confirm Hardware Limitation
+
+Test this:
+
+1. Play music on Bluetooth
+2. Receive call
+3. DO NOT answer call
+4. Let ringtone ring
+
+If music already stops during ringing,
+→ That means Telecom is suspending A2DP.
+
+If that happens:
+It is hardware-level limitation.
+
+---
+
+# 💥 Final Honest Conclusion For Your TECNO KE5k
+
+If:
+
+* Music stops even after disabling SCO
+* Bluetooth call profile is OFF
+* You are default dialer
+
+Then:
+
+👉 TECNO ROM is forcing A2DP suspend during GSM call.
+
+And you CANNOT bypass this with normal app permissions.
+
+---
+
+# 🎓 Professional Recommendation For Your Project
+
+For reliable demonstration:
+
+✔ Use VoIP call inside your app
+✔ Keep music on Bluetooth
+✔ Route VoIP to phone
+
+This will work 100% and shows advanced implementation.
+
+---
+

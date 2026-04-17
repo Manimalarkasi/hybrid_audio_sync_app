@@ -1,0 +1,436 @@
+Let me check the best approach for Flutter audio routing first.Yes, this is achievable in Flutter! Here's a complete implementation:
+
+## Architecture Overview
+
+```
+Phone Call Audio  ?  AudioManager (VOICE_CALL stream)  ?  Phone Earpiece
+Music/Song        ?  AudioManager (MUSIC stream)        ?  Bluetooth Device
+```
+
+You need **two separate audio routes running simultaneously**, which requires platform channels since Flutter doesn't natively expose full audio routing.
+
+---
+
+## Flutter Implementation
+
+### 1. `pubspec.yaml` � Dependencies
+
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  just_audio: ^0.9.36          # Music playback
+  flutter_phone_state: ^1.0.0  # Phone call state monitoring
+  permission_handler: ^11.0.0  # Microphone/phone permissions
+```
+
+---
+
+### 2. Main Flutter App � `lib/main.dart`
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:just_audio/just_audio.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+        title: 'Dual Audio Router',
+        home: const AudioRoutingPage(),
+      );
+}
+
+class AudioRoutingPage extends StatefulWidget {
+  const AudioRoutingPage({super.key});
+  @override
+  State<AudioRoutingPage> createState() => _AudioRoutingPageState();
+}
+
+class _AudioRoutingPageState extends State<AudioRoutingPage> {
+  // Platform channel to communicate with native Android/iOS code
+  static const _channel = MethodChannel('com.example.audio_router');
+
+  final AudioPlayer _musicPlayer = AudioPlayer();
+
+  bool _callActive = false;
+  bool _musicPlaying = false;
+  String _bluetoothDevice = 'None';
+
+  @override
+  void initState() {
+    super.initState();
+    _initAudioRouting();
+  }
+
+  /// Step 1: Tell native side to set up dual audio routing
+  Future<void> _initAudioRouting() async {
+    try {
+      final device = await _channel.invokeMethod<String>('initDualAudioRouting');
+      setState(() => _bluetoothDevice = device ?? 'Not found');
+    } on PlatformException catch (e) {
+      debugPrint('Audio routing init failed: ${e.message}');
+    }
+  }
+
+  /// Step 2: Start music routed to Bluetooth
+  Future<void> _startMusic() async {
+    // Tell native: music stream ? Bluetooth
+    await _channel.invokeMethod('routeMusicToBluetooth');
+
+    await _musicPlayer.setUrl('https://your-audio-file-url.mp3');
+    await _musicPlayer.play();
+    setState(() => _musicPlaying = true);
+  }
+
+  /// Step 3: Simulate/handle phone call on earpiece
+  Future<void> _toggleCall() async {
+    if (_callActive) {
+      await _channel.invokeMethod('endCall');
+      setState(() => _callActive = false);
+    } else {
+      // Tell native: call stream ? Phone earpiece (not Bluetooth)
+      await _channel.invokeMethod('routeCallToEarpiece');
+      setState(() => _callActive = true);
+    }
+  }
+
+  Future<void> _stopMusic() async {
+    await _musicPlayer.stop();
+    setState(() => _musicPlaying = false);
+  }
+
+  @override
+  void dispose() {
+    _musicPlayer.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Dual Audio Router')),
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Status Card
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Bluetooth Device: $_bluetoothDevice'),
+                    Text('Call Active: $_callActive'),
+                    Text('Music Playing: $_musicPlaying'),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+
+            // Music Controls ? Bluetooth
+            ElevatedButton.icon(
+              icon: Icon(_musicPlaying ? Icons.stop : Icons.music_note),
+              label: Text(_musicPlaying ? 'Stop Music (Bluetooth)' : 'Play Music ? Bluetooth'),
+              onPressed: _musicPlaying ? _stopMusic : _startMusic,
+            ),
+            const SizedBox(height: 12),
+
+            // Call Controls ? Earpiece
+            ElevatedButton.icon(
+              icon: Icon(_callActive ? Icons.call_end : Icons.call),
+              label: Text(_callActive ? 'End Call' : 'Start Call ? Earpiece'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: _callActive ? Colors.red : Colors.green,
+              ),
+              onPressed: _toggleCall,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+---
+
+### 3. Android Native Code � `android/app/src/main/kotlin/.../MainActivity.kt`
+
+```kotlin
+package com.example.audio_router
+
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothProfile
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+class MainActivity : FlutterActivity() {
+
+    private val CHANNEL = "com.example.audio_router"
+    private lateinit var audioManager: AudioManager
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+
+        audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+
+                    // -- Init: detect bluetooth & set up streams --------------
+                    "initDualAudioRouting" -> {
+                        val deviceName = getConnectedBluetoothDevice()
+                        result.success(deviceName)
+                    }
+
+                    // -- Route MUSIC to Bluetooth -----------------------------
+                    "routeMusicToBluetooth" -> {
+                        // Enable Bluetooth SCO is for calls only.
+                        // For media, use A2DP � just ensure BT is connected
+                        // and do NOT route media to speaker.
+                        audioManager.isSpeakerphoneOn = false
+
+                        // Request audio focus for MUSIC stream only
+                        // (does NOT affect voice call stream)
+                        val focusRequest = AudioFocusRequest.Builder(
+                            AudioManager.AUDIOFOCUS_GAIN
+                        ).setAudioAttributes(
+                            AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_MEDIA)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                                .build()
+                        ).setWillPauseWhenDucked(false) // Don't pause for call audio
+                         .build()
+
+                        audioManager.requestAudioFocus(focusRequest)
+                        result.success(true)
+                    }
+
+                    // -- Route CALL to Earpiece (not Bluetooth) ---------------
+                    "routeCallToEarpiece" -> {
+                        // KEY: disable Bluetooth SCO so call stays on earpiece
+                        audioManager.stopBluetoothSco()
+                        audioManager.isBluetoothScoOn = false
+                        audioManager.isSpeakerphoneOn = false
+
+                        // Set mode to IN_CALL so earpiece activates
+                        audioManager.mode = AudioManager.MODE_IN_CALL
+
+                        result.success(true)
+                    }
+
+                    // -- End call, restore normal mode ------------------------
+                    "endCall" -> {
+                        audioManager.mode = AudioManager.MODE_NORMAL
+                        result.success(true)
+                    }
+
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    /** Returns name of connected A2DP Bluetooth device, or null */
+    private fun getConnectedBluetoothDevice(): String? {
+        val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter() ?: return null
+        val connectedDevices = bluetoothAdapter.getProfileConnectionState(BluetoothProfile.A2DP)
+        return if (connectedDevices == BluetoothProfile.STATE_CONNECTED) {
+            bluetoothAdapter.bondedDevices.firstOrNull()?.name
+        } else null
+    }
+}
+```
+
+---
+
+### 4. iOS Native Code � `ios/Runner/AppDelegate.swift`
+
+```swift
+import AVFoundation
+import Flutter
+import UIKit
+
+@UIApplicationMain
+@objc class AppDelegate: FlutterAppDelegate {
+
+    override func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+    ) -> Bool {
+
+        let controller = window?.rootViewController as! FlutterViewController
+        let channel = FlutterMethodChannel(
+            name: "com.example.audio_router",
+            binaryMessenger: controller.binaryMessenger
+        )
+
+        channel.setMethodCallHandler { [weak self] call, result in
+            switch call.method {
+
+            case "initDualAudioRouting":
+                // Check connected Bluetooth output
+                let session = AVAudioSession.sharedInstance()
+                let btDevice = session.currentRoute.outputs
+                    .first(where: { $0.portType == .bluetoothA2DP })?
+                    .portName ?? "Not connected"
+                result(btDevice)
+
+            case "routeMusicToBluetooth":
+                do {
+                    // .playback routes music to Bluetooth A2DP
+                    // .mixWithOthers allows call audio to run simultaneously
+                    try AVAudioSession.sharedInstance().setCategory(
+                        .playback,
+                        mode: .default,
+                        options: [.mixWithOthers, .allowBluetooth, .allowBluetoothA2DP]
+                    )
+                    try AVAudioSession.sharedInstance().setActive(true)
+                    result(true)
+                } catch {
+                    result(FlutterError(code: "AUDIO_ERROR", message: error.localizedDescription, details: nil))
+                }
+
+            case "routeCallToEarpiece":
+                do {
+                    // .voiceChat forces audio to earpiece, NOT Bluetooth
+                    try AVAudioSession.sharedInstance().setCategory(
+                        .playAndRecord,
+                        mode: .voiceChat,           // ? key: earpiece routing
+                        options: [.mixWithOthers]   // ? allows music to keep playing
+                    )
+                    try AVAudioSession.sharedInstance().setActive(true)
+                    result(true)
+                } catch {
+                    result(FlutterError(code: "AUDIO_ERROR", message: error.localizedDescription, details: nil))
+                }
+
+            case "endCall":
+                try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+                result(true)
+
+            default:
+                result(FlutterMethodNotImplemented)
+            }
+        }
+
+        return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+    }
+}
+```
+
+---
+
+## How It Works � Summary
+
+| Audio | Stream Type | Route | Key Setting |
+|---|---|---|---|
+| ?? Phone Call | `VOICE_CALL` / `.voiceChat` | Phone Earpiece | BT SCO **off**, Speakerphone **off** |
+| ?? Music | `MEDIA` / `.playback` | Bluetooth A2DP | `allowBluetoothA2DP` + `mixWithOthers` |
+
+### The critical keys:
+- **Android**: `audioManager.mode = MODE_IN_CALL` + `isBluetoothScoOn =  
+
+
+
+---------------------------------------------------------------------------
+[   +4 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[  +14 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +8 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true
+[+2741 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[   +8 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge
+[   +5 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[   +5 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +16 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true
+[        ] D/MEDIA_KEEPALIVE( 3084): focus-during-call granted=false a2dp=true
+[ +321 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge
+[   +6 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +2 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true
+[ +357 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[   +3 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true
+[   +9 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied
+[   +7 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[   +7 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +21 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true 
+[+3935 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge
+[   +2 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[   +4 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +11 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true
+[ +468 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge
+[   +2 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true
+[ +934 ms] D/MEDIA_KEEPALIVE( 3084): focus-during-call granted=true a2dp=true 
+[+1493 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[  +12 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[   +9 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true
+[+1826 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +2 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true
+[+1785 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +18 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true 
+[  +31 ms] I/Choreographer( 3084): Skipped 4424 frames!  The application may be doing too much work on its main thread. 
+[ +545 ms] D/MEDIA_KEEPALIVE( 3084): focus-during-call granted=true a2dp=true 
+[ +484 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +18 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true 
+[ +918 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied 
+[   +3 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[  +10 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +8 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true
+[ +306 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge
+[   +2 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[   +3 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +3 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true
+[+4486 ms] D/BT_SPLIT( 3084): Pinned MediaPlayer → A2DP: BT-C21
+[   +2 ms] D/BT_MEDIA_FALLBACK( 3084): api28+ setPreferredDevice pin applied
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +3 ms] D/BT_MEDIA_FALLBACK( 3084): api31+ applied=true
+[+1221 ms] executing: C:\Users\ELCOT\AppData\Local\Android\sdk\platform-tools\adb.exe -s RZCW81Z56XB shell am force-stop
+com.example.app_flu_bluetooth_call_song
+[ +107 ms] Service protocol connection closed.

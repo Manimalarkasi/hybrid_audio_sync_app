@@ -1,0 +1,247 @@
+Manimalar, I carefully analyzed your **log output**. Your code is actually doing many correct things already. The problem is visible directly in your logs. I will explain **what exactly is happening and why the music stops**, then give the **best possible fix you can try**.
+
+---
+
+# 1️⃣ What Your Log Clearly Shows
+
+Important lines from your log:
+
+```
+D/AUDIO_ROUTE: source=forceStopScoForA2dp route=PHONE
+D/BT_STATUS: false
+D/MEDIA_KEEPALIVE: persist reason=loop-no-a2dp
+```
+
+This means:
+
+| Event                 | Meaning                           |
+| --------------------- | --------------------------------- |
+| `forceStopScoForA2dp` | Android disabled Bluetooth SCO    |
+| `BT_STATUS: false`    | Bluetooth call profile not active |
+| `loop-no-a2dp`        | A2DP audio stream disappeared     |
+
+Then Android Telecom does this:
+
+```
+Call starts → A2DP suspended → Media paused
+```
+
+So your **Bluetooth music channel disappears**.
+
+---
+
+# 2️⃣ Why Your Song Stops
+
+During **REAL GSM call**, Android automatically:
+
+```
+MODE_IN_CALL
+Disable A2DP
+Pause media streams
+```
+
+This is inside **Android Telecom Service**.
+
+Even if your app tries:
+
+```
+setBluetoothA2dpOn(true)
+```
+
+Android overrides it immediately.
+
+Your log shows this loop:
+
+```
+setBluetoothA2dpOn(true)
+↓
+Android disables it
+↓
+App enables again
+↓
+Android disables again
+```
+
+That is why you see repeated:
+
+```
+BT_MEDIA_FALLBACK applied=true
+```
+
+---
+
+# 3️⃣ Important Log Evidence
+
+Your log shows:
+
+```
+SEPARATION_OK: true
+```
+
+Then:
+
+```
+onCallAudioStateChanged current=BLUETOOTH
+SEPARATION_OK: false
+```
+
+Meaning:
+
+1️⃣ System tried to route audio
+2️⃣ Telecom forced call priority
+3️⃣ Bluetooth media lost
+
+---
+
+# 4️⃣ The Main Limitation
+
+Your device:
+
+**TECNO KE5k (Android 10, MediaTek)**
+
+MediaTek firmware usually contains this rule:
+
+```
+if(call_active)
+{
+    disable_a2dp();
+}
+```
+
+So the OS blocks concurrent audio.
+
+This happens inside:
+
+```
+/system/etc/audio_policy_configuration.xml
+```
+
+Apps **cannot override this**.
+
+---
+
+# 5️⃣ Best Possible Software Fix
+
+You can try **forcing MediaPlayer to Bluetooth device directly**.
+
+Add this native code:
+
+```kotlin
+val audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+val devices = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+
+for (device in devices) {
+    if (device.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP) {
+        mediaPlayer.setPreferredDevice(device)
+    }
+}
+```
+
+This sometimes keeps music alive.
+
+---
+
+# 6️⃣ Also Force MEDIA Audio Mode
+
+Before playing music:
+
+```kotlin
+audioManager.mode = AudioManager.MODE_NORMAL
+audioManager.isBluetoothA2dpOn = true
+```
+
+Then start MediaPlayer.
+
+---
+
+# 7️⃣ Important Flutter Side Fix
+
+Configure the audio session like this:
+
+```dart
+final session = await AudioSession.instance;
+
+await session.configure(
+  AudioSessionConfiguration(
+    androidAudioAttributes: const AndroidAudioAttributes(
+      usage: AndroidAudioUsage.media,
+      contentType: AndroidAudioContentType.music,
+    ),
+    androidAudioFocusGainType:
+        AndroidAudioFocusGainType.gainTransientMayDuck,
+  ),
+);
+```
+
+This prevents Android from fully stopping media.
+
+---
+
+# 8️⃣ But the Real Truth (From Your Log)
+
+Your log shows **firmware enforcement**.
+
+```
+forceStopScoForA2dp
+loop-no-a2dp
+```
+
+This means Android is **killing A2DP intentionally**.
+
+So the final result becomes:
+
+| Audio | Device |
+| ----- | ------ |
+| Call  | Phone  |
+| Music | Paused |
+
+---
+
+# 9️⃣ Only 3 Ways to Achieve Your Goal
+
+### Option 1 (Best for Project)
+
+Use **VoIP call inside the app** instead of SIM call.
+
+Then routing works perfectly.
+
+---
+
+### Option 2
+
+Use **two audio devices**:
+
+```
+Call → Wired earphone
+Music → Bluetooth
+```
+
+This works because hardware paths differ.
+
+---
+
+### Option 3
+
+Test on phones that allow dual audio:
+
+* Samsung Galaxy
+* Google Pixel
+* Some OnePlus
+
+These devices allow **A2DP + call concurrency**.
+
+---
+
+# 🔟 My Professional Conclusion After Reading Your Logs
+
+Your **code is already correct**.
+
+The failure is coming from:
+
+```
+Android Telecom
++
+MediaTek Bluetooth stack
+```
+
+So the app **cannot force Bluetooth music during GSM call** on your device.

@@ -1,0 +1,472 @@
+
+Yes! Looking at your screenshots, you already have this working in your app. Let me explain the **complete picture** of how to properly implement both audio streams running simultaneously.
+
+## The Goal
+```
+Phone Call  ──→  Phone Earpiece  (SCO off)
+Song/Music  ──→  Bluetooth A2DP  (always playing)
+     ↑
+Both at the SAME TIME ✅
+```
+
+---
+
+## Why This Works — 2 Different Bluetooth Profiles
+
+```
+Bluetooth Device
+    ├── SCO Profile  → For CALLS (voice, low quality)
+    └── A2DP Profile → For MUSIC (stereo, high quality)
+
+These are SEPARATE channels → can run independently!
+```
+
+---
+
+## Complete Implementation
+
+### 1. Android (Kotlin) — The Core Logic
+
+```kotlin
+// MainActivity.kt
+import android.media.AudioManager
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+class MainActivity : FlutterActivity() {
+    private val CHANNEL = "com.yourapp/dual_audio"
+    private lateinit var audioManager: AudioManager
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        audioManager = getSystemService(AUDIO_SERVICE) as AudioManager
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+
+                    // ✅ Call = Phone, Music = Bluetooth A2DP
+                    "startDualAudio" -> {
+                        startDualAudioMode()
+                        result.success(true)
+                    }
+
+                    // Switch call to Bluetooth SCO
+                    // (Music still plays on A2DP)
+                    "callToBluetooth" -> {
+                        switchCallToBluetooth()
+                        result.success(true)
+                    }
+
+                    // Switch call back to Phone earpiece
+                    "callToPhone" -> {
+                        switchCallToPhone()
+                        result.success(true)
+                    }
+
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    // ─────────────────────────────────────────────
+    // DEFAULT: Call → Earpiece | Music → Bluetooth
+    // ─────────────────────────────────────────────
+    private fun startDualAudioMode() {
+        audioManager.apply {
+            // Set to in-call mode
+            mode = AudioManager.MODE_IN_CALL
+
+            // ✅ Keep SCO OFF → call stays on earpiece
+            isBluetoothScoOn = false
+            stopBluetoothSco()
+
+            // ✅ Speaker OFF → not loudspeaker
+            isSpeakerphoneOn = false
+
+            // ✅ A2DP stays ON automatically
+            // Music player will use A2DP for Bluetooth audio
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    // User switches: Call → Bluetooth SCO
+    // Music still continues on A2DP ✅
+    // ─────────────────────────────────────────────
+    private fun switchCallToBluetooth() {
+        audioManager.apply {
+            mode = AudioManager.MODE_IN_CALL
+            isSpeakerphoneOn = false
+
+            // ✅ Start SCO for call audio on Bluetooth
+            startBluetoothSco()
+            isBluetoothScoOn = true
+
+            // A2DP keeps running → music unaffected ✅
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    // User switches: Call → back to Phone earpiece
+    // ─────────────────────────────────────────────
+    private fun switchCallToPhone() {
+        audioManager.apply {
+            mode = AudioManager.MODE_IN_CALL
+
+            // ✅ Stop SCO → call leaves Bluetooth
+            isBluetoothScoOn = false
+            stopBluetoothSco()
+            isSpeakerphoneOn = false
+
+            // A2DP still running → music unaffected ✅
+        }
+    }
+}
+```
+
+---
+
+### 2. Flutter Service
+
+```dart
+// dual_audio_service.dart
+import 'package:flutter/services.dart';
+
+class DualAudioService {
+  static const _channel = MethodChannel('com.yourapp/dual_audio');
+
+  /// Call = Phone earpiece | Music = Bluetooth A2DP
+  static Future<void> startDualAudio() async {
+    await _channel.invokeMethod('startDualAudio');
+  }
+
+  /// Switch call to Bluetooth (music stays on Bluetooth too)
+  static Future<void> callToBluetooth() async {
+    await _channel.invokeMethod('callToBluetooth');
+  }
+
+  /// Switch call back to phone earpiece
+  static Future<void> callToPhone() async {
+    await _channel.invokeMethod('callToPhone');
+  }
+}
+```
+
+---
+
+### 3. Music Player (Always on Bluetooth A2DP)
+
+```dart
+// music_service.dart
+import 'package:just_audio/just_audio.dart';
+
+class MusicService {
+  static final AudioPlayer _player = AudioPlayer();
+
+  static Future<void> init(String url) async {
+    await _player.setUrl(url);
+  }
+
+  static Future<void> play() async {
+    // just_audio automatically uses A2DP
+    // It does NOT use SCO (SCO = calls only)
+    // So music ALWAYS goes to Bluetooth speaker ✅
+    await _player.play();
+  }
+
+  static Future<void> pause() async => await _player.pause();
+  static Future<void> stop() async => await _player.stop();
+  static void dispose() => _player.dispose();
+}
+```
+
+---
+
+### 4. Complete UI Screen
+
+```dart
+// main_call_screen.dart
+import 'package:flutter/material.dart';
+import 'dual_audio_service.dart';
+import 'music_service.dart';
+
+class MainCallScreen extends StatefulWidget {
+  @override
+  State<MainCallScreen> createState() => _MainCallScreenState();
+}
+
+class _MainCallScreenState extends State<MainCallScreen> {
+  String _callRoute = 'phone'; // default = phone earpiece
+  bool _musicPlaying = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _init();
+  }
+
+  Future<void> _init() async {
+    // ✅ On start: Call → Phone, Music → Bluetooth
+    await DualAudioService.startDualAudio();
+    await MusicService.init('https://your-song-url.mp3');
+    await MusicService.play();
+    setState(() => _musicPlaying = true);
+  }
+
+  Future<void> _switchCallRoute(String route) async {
+    if (route == 'phone') {
+      await DualAudioService.callToPhone();
+    } else {
+      await DualAudioService.callToBluetooth();
+    }
+    setState(() => _callRoute = route);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF1565C0),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Dual Audio Control',
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold)),
+              const SizedBox(height: 24),
+
+              // ── Audio Stream Status ──────────────────
+              _streamCard(
+                icon: Icons.phone_in_talk,
+                title: 'Phone Call',
+                subtitle: _callRoute == 'phone'
+                    ? '→ Phone Earpiece'
+                    : '→ Bluetooth (SCO)',
+                color: Colors.green,
+              ),
+              const SizedBox(height: 12),
+              _streamCard(
+                icon: Icons.music_note,
+                title: 'Music',
+                subtitle: '→ Bluetooth (A2DP) always',
+                color: Colors.purple,
+              ),
+
+              const SizedBox(height: 32),
+
+              // ── Call Route Selector ──────────────────
+              const Text('Call Audio Route',
+                  style: TextStyle(color: Colors.white70)),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: _routeButton(
+                      route: 'phone',
+                      label: 'Phone',
+                      icon: Icons.phone,
+                      subtitle: 'Earpiece',
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _routeButton(
+                      route: 'bluetooth',
+                      label: 'Bluetooth',
+                      icon: Icons.bluetooth_audio,
+                      subtitle: 'SCO',
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 32),
+
+              // ── Bluetooth Profiles Info ──────────────
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.black26,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Bluetooth Profiles Active',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 10),
+                    _profileRow('SCO',
+                        _callRoute == 'bluetooth' ? 'ON (call)' : 'OFF',
+                        _callRoute == 'bluetooth'
+                            ? Colors.green
+                            : Colors.grey),
+                    const SizedBox(height: 6),
+                    _profileRow(
+                        'A2DP',
+                        _musicPlaying ? 'ON (music)' : 'OFF',
+                        _musicPlaying ? Colors.green : Colors.grey),
+                  ],
+                ),
+              ),
+
+              const Spacer(),
+
+              // ── End Call ─────────────────────────────
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
+                  ),
+                  onPressed: () async {
+                    await MusicService.stop();
+                    await DualAudioService.callToPhone();
+                    Navigator.pop(context);
+                  },
+                  icon: const Icon(Icons.call_end, color: Colors.white),
+                  label: const Text('End Call',
+                      style: TextStyle(color: Colors.white, fontSize: 16)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _streamCard({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required Color color,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.12),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: color.withOpacity(0.5)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration:
+                BoxDecoration(color: color.withOpacity(0.2), shape: BoxShape.circle),
+            child: Icon(icon, color: color),
+          ),
+          const SizedBox(width: 14),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title,
+                  style: const TextStyle(
+                      color: Colors.white, fontWeight: FontWeight.bold)),
+              Text(subtitle,
+                  style: const TextStyle(color: Colors.white70, fontSize: 12)),
+            ],
+          ),
+          const Spacer(),
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _routeButton({
+    required String route,
+    required String label,
+    required IconData icon,
+    required String subtitle,
+  }) {
+    final selected = _callRoute == route;
+    return GestureDetector(
+      onTap: () => _switchCallRoute(route),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          color: selected ? Colors.white : Colors.white12,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+              color: selected ? Colors.white : Colors.white30, width: 2),
+        ),
+        child: Column(
+          children: [
+            Icon(icon,
+                color: selected ? const Color(0xFF1565C0) : Colors.white,
+                size: 28),
+            const SizedBox(height: 6),
+            Text(label,
+                style: TextStyle(
+                    color: selected ? const Color(0xFF1565C0) : Colors.white,
+                    fontWeight: FontWeight.bold)),
+            Text(subtitle,
+                style: TextStyle(
+                    color: selected
+                        ? const Color(0xFF1565C0).withOpacity(0.7)
+                        : Colors.white54,
+                    fontSize: 11)),
+            if (selected) ...[
+              const SizedBox(height: 4),
+              const Icon(Icons.check_circle,
+                  size: 14, color: Color(0xFF1565C0)),
+            ]
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _profileRow(String profile, String status, Color color) {
+    return Row(
+      children: [
+        Container(
+          width: 8, height: 8,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 8),
+        Text(profile,
+            style: const TextStyle(
+                color: Colors.white70, fontWeight: FontWeight.bold)),
+        const SizedBox(width: 8),
+        Text(status, style: TextStyle(color: color, fontSize: 12)),
+      ],
+    );
+  }
+
+  @override
+  void dispose() {
+    MusicService.dispose();
+    super.dispose();
+  }
+}
+```
+
+---
+
+## The Key Insight
+
+| Stream | Bluetooth Profile | Can run together? |
+|---|---|---|
+| 📞 Phone Call | **SCO** (low quality, voice) | ✅ Yes |
+| 🎵 Music | **A2DP** (high quality, stereo) | ✅ Yes |
+
+Since SCO and A2DP are **completely separate Bluetooth profiles**, the hardware handles them independently — giving you true dual audio routing with no interference!

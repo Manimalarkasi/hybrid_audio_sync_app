@@ -1,0 +1,325 @@
+ Tasks to be executed: [task ':app:DebugMinSdkCheck', task ':app:preBuild', task ':app:preDebugBuild', task ':app:mergeDebugNativeDebugMetadata', task 
+':app:checkKotlinGradlePluginConfigurationErrors', task ':app:compileFlutterBuildDebug', task ':app:packJniLibsflutterBuildDebug', task ':app:dataBindingMergeDependencyArtifactsDebug',   
+task ':app:generateDebugResValues', task ':app:generateDebugResources', task ':audio_session:preBuild', task ':audio_session:preDebugBuild', task ':audio_session:generateDebugResValues', 
+task ':audio_session:generateDebugResources', task ':audio_session:packageDebugResources', task ':audioplayers_android:preBuild', task ':audioplayers_android:preDebugBuild', task
+':audioplayers_android:generateDebugResValues', task ':audioplayers_android:generateDebugResources', task ':audioplayers_android:packageDebugResources',
+ task ':device_info_plus:preBuild',task ':device_info_plus:preDebugBuild', task ':device_info_plus:generateDebugResValues', task ':device_info_plus:generateDebugResources', task ':device_info_plus:packageDebugResources',  
+task ':flutter_blue_plus_android:preBuild', task ':flutter_blue_plus_android:preDebugBuild', task ':flutter_blue_plus_android:generateDebugResValues', task
+':flutter_blue_plus_android:generateDebugResources', task ':flutter_blue_plus_android:packageDebugResources', task ':flutter_local_notifications:preBuild', task
+':flutter_local_notifications:preDebugBuild', task ':flutter_local_notifications:generateDebugResValues', task ':flutter_local_notifications:generateDebugResources', task
+':flutter_local_notifications:packageDebugResources', task ':fluttertoast:preBuild', task ':fluttertoast:preDebugBuild', task ':fluttertoast:generateDebugResValues', task
+':fluttertoast:generateDebugResources', task ':fluttertoast:packageDebugResources', task ':just_audio:preBuild', task ':just_audio:preDebugBuild', task
+':just_audio:generateDebugResValues', task ':just_audio:generateDebugResources', task ':just_audio:packageDebugResources', task ':path_provider_android:preBuild', task
+':path_provider_android:preDebugBuild', task ':path_provider_android:generateDebugResValues', task ':path_provider_android:generateDebugResources', task
+':path_provider_android:packageDebugResources', task ':permission_handler_android:preBuild', task ':permission_handler_android:preDebugBuild', task
+':permission_handler_android:generateDebugResValues', task ':permission_handler_android:generateDebugResources', task ':permission_handler_android:packageDebugResources', task
+':vibration:preBuild', task ':vibration:preDebugBuild', task ':vibration:generateDebugResValues', task ':vibration:generateDebugResources', task ':vibration:packageDebugResources', task  
+':app:mergeDebugResources', task ':app:packageDebugResources', task ':app:parseDebugLocalResources', task ':audio_session:parseDebugLocalResources', task
+':audio_session:generateDebugRFile', task ':audioplayers_android:parseDebugLocalResources', task ':audioplayers_android:generateDebugRFile', task
+':device_info_plus:parseDebugLocalResources', task ':device_info_plus:generateDebugRFile', task ':flutter_blue_plus_android:parseDebugLocalResources', task
+':flutter_blue_plus_android:generateDebugRFile', task ':flutter_local_notifications:parseDebugLocalResources', task ':flutter_local_notifications:generateDebugRFile', task
+':fluttertoast:parseDebugLocalResources', task ':fluttertoast:generateDebugRFile', task ':just_audio:parseDebugLocalResources', task ':just_audio:generateDebugRFile', task
+':path_provider_android:parseDebugLocalResources', task ':path_provider_android:generateDebugRFile', task ':permission_handler_android:parseDebugLocalResources', task
+':permission_handler_android:generateDebugRFile', task ':vibration:parseDebugLocalResources', task ':vibration:generateDebugRFile', task ':app:dataBindingGenBaseClassesDebug', task       
+':app:generateDebugBuildConfig', task ':audio_session:writeDebugAarMetadata', task ':audioplayers_android:writeDebugAarMetadata', task ':device_info_plus:writeDebugAarMetadata', task     
+':flutter_blue_plus_android:writeDebugAarMetadata', task ':flutter_local_notifications:writeDebugAarMetadata', task ':fluttertoast:writeDebugAarMetadata', task
+':just_audio:writeDebugAarMetadata', task ':path_provider_android:writeDebugAarMetadata', task ':permission_handler_android:writeDebugAarMetadata', task
+':vibration:writeDebugAarMetadata', task ':app:checkDebugAarMetadata', task ':app:cleanMergeDebugAssets', task ':app:mergeDebugShaders', task ':app:compileDebugShaders', task
+':app:generateDebugAssets', task ':audio_session:mergeDebugShaders', task ':audio_session:compileDebugShaders', task ':audio_session:generateDebugAssets', task
+':audio_session:packageDebugAssets', task ':audioplayers_android:mergeDebugShaders', task ':audioplayers_android:compileDebugShaders', task ':audioplayers_android:generateDebugAssets',   
+task ':audioplayers_android:packageDebugAssets', task ':device_info_plus:mergeDebugShaders', task ':device_info_plus:compileDebugShaders', task ':device_info_plus:generateDebugAssets',   
+task ':device_info_plus:packageDebugAssets', task ':flutter_blue_plus_android:mergeDebugShaders', task ':flutter_blue_plus_android:compileDebugShaders', task
+':flutter_blue_plus_android:generateDebugAssets', task ':flutter_blue_plus_android:packageDebugAssets', task ':flutter_local_notifications:mergeDebugShaders', task
+':flutter_local_notifications:compileDebugShaders', task ':flutter_local_notifications:generateDebugAssets', task ':flutter_local_notifications:packageDebugAssets', task
+':fluttertoast:mergeDebugShaders', task ':fluttertoast:compileDebugShaders', task ':fluttertoast:generateDebugAssets', task ':fluttertoast:packageDebugAssets', task
+':just_audio:mergeDebugShaders', task ':just_audio:compileDebugShaders', task ':just_audio:generateDebugAssets', task ':just_audio:packageDebugAssets', task
+':path_provider_android:mergeDebugShaders', task ':path_provider_android:compileDebugShaders', task ':path_provider_android:generateDebugAssets', task
+':path_provider_android:packageDebugAssets', task ':permission_handler_android:mergeDebugShaders', task ':permission_handler_android:compileDebugShaders', task
+':permission_handler_android:generateDebugAssets', task ':permission_handler_android:packageDebugAssets', task ':vibration:mergeDebugShaders', task ':vibration:compileDebugShaders', task 
+':vibration:generateDebugAssets', task ':vibration:packageDebugAssets', task ':app:mergeDebugAssets', task ':app:copyFlutterAssetsDebug', task ':app:mapDebugSourceSetPaths', task
+':app:createDebugCompatibleScreenManifests', task ':app:extractDeepLinksDebug', task ':audio_session:extractDeepLinksDebug', task ':audio_session:processDebugManifest', task
+':audioplayers_android:extractDeepLinksDebug', task ':audioplayers_android:processDebugManifest', task ':device_info_plus:extractDeepLinksDebug', task
+':device_info_plus:processDebugManifest', task ':flutter_blue_plus_android:extractDeepLinksDebug', task ':flutter_blue_plus_android:processDebugManifest', task
+':flutter_local_notifications:extractDeepLinksDebug', task ':flutter_local_notifications:processDebugManifest', task ':fluttertoast:extractDeepLinksDebug', task
+':fluttertoast:processDebugManifest', task ':just_audio:extractDeepLinksDebug', task ':just_audio:processDebugManifest', task ':path_provider_android:extractDeepLinksDebug', task
+':path_provider_android:processDebugManifest', task ':permission_handler_android:extractDeepLinksDebug', task ':permission_handler_android:processDebugManifest', task
+':vibration:extractDeepLinksDebug', task ':vibration:processDebugManifest', task ':app:processDebugMainManifest', task ':app:outputDebugAppLinkSettings', task ':app:processDebugManifest',task ':app:processDebugManifestForPackage', task ':audio_session:compileDebugLibraryResources', task ':audioplayers_android:compileDebugLibraryResources', task
+':device_info_plus:compileDebugLibraryResources', task ':flutter_blue_plus_android:compileDebugLibraryResources', task ':flutter_local_notifications:compileDebugLibraryResources', task   
+':fluttertoast:compileDebugLibraryResources', task ':just_audio:compileDebugLibraryResources', task ':path_provider_android:compileDebugLibraryResources', task
+':permission_handler_android:compileDebugLibraryResources', task ':vibration:compileDebugLibraryResources', task ':app:processDebugResources', task ':audio_session:javaPreCompileDebug',  
+task ':audio_session:compileDebugJavaWithJavac', task ':audio_session:bundleLibCompileToJarDebug', task ':audioplayers_android:checkKotlinGradlePluginConfigurationErrors', task
+':audioplayers_android:compileDebugKotlin', task ':audioplayers_android:javaPreCompileDebug', task ':audioplayers_android:compileDebugJavaWithJavac', task
+':audioplayers_android:bundleLibCompileToJarDebug', task ':device_info_plus:checkKotlinGradlePluginConfigurationErrors', task ':device_info_plus:compileDebugKotlin', task
+':device_info_plus:javaPreCompileDebug', task ':device_info_plus:compileDebugJavaWithJavac', task ':device_info_plus:bundleLibCompileToJarDebug', task
+':flutter_blue_plus_android:javaPreCompileDebug', task ':flutter_blue_plus_android:compileDebugJavaWithJavac', task ':flutter_blue_plus_android:bundleLibCompileToJarDebug', task
+':flutter_local_notifications:javaPreCompileDebug', task ':flutter_local_notifications:compileDebugJavaWithJavac', task ':flutter_local_notifications:bundleLibCompileToJarDebug', task    
+':fluttertoast:checkKotlinGradlePluginConfigurationErrors', task ':fluttertoast:compileDebugKotlin', task ':fluttertoast:javaPreCompileDebug', task
+':fluttertoast:compileDebugJavaWithJavac', task ':fluttertoast:bundleLibCompileToJarDebug', task ':just_audio:javaPreCompileDebug', task ':just_audio:compileDebugJavaWithJavac', task     
+':just_audio:bundleLibCompileToJarDebug', task ':path_provider_android:javaPreCompileDebug', task ':path_provider_android:compileDebugJavaWithJavac', task
+':path_provider_android:bundleLibCompileToJarDebug', task ':permission_handler_android:javaPreCompileDebug', task ':permission_handler_android:compileDebugJavaWithJavac', task
+':permission_handler_android:bundleLibCompileToJarDebug', task ':vibration:javaPreCompileDebug', task ':vibration:compileDebugJavaWithJavac', task ':vibration:bundleLibCompileToJarDebug',
+task ':app:compileDebugKotlin', task ':app:javaPreCompileDebug', task ':app:compileDebugJavaWithJavac', task ':app:compressDebugAssets', task ':app:l8DexDesugarLibDebug', task
+':just_audio:bundleLibRuntimeToJarDebug', task ':audio_session:bundleLibRuntimeToJarDebug', task ':audioplayers_android:bundleLibRuntimeToJarDebug', task
+':device_info_plus:bundleLibRuntimeToJarDebug', task ':flutter_blue_plus_android:bundleLibRuntimeToJarDebug', task ':flutter_local_notifications:bundleLibRuntimeToJarDebug', task
+':fluttertoast:bundleLibRuntimeToJarDebug', task ':path_provider_android:bundleLibRuntimeToJarDebug', task ':permission_handler_android:bundleLibRuntimeToJarDebug', task
+':vibration:bundleLibRuntimeToJarDebug', task ':app:desugarDebugFileDependencies', task ':app:dexBuilderDebug', task ':app:mergeDebugGlobalSynthetics', task ':app:processDebugJavaRes',   
+task ':audio_session:processDebugJavaRes', task ':audioplayers_android:processDebugJavaRes', task ':device_info_plus:processDebugJavaRes', task
+':flutter_blue_plus_android:processDebugJavaRes', task ':flutter_local_notifications:processDebugJavaRes', task ':fluttertoast:processDebugJavaRes', task
+':just_audio:processDebugJavaRes', task ':path_provider_android:processDebugJavaRes', task ':permission_handler_android:processDebugJavaRes', task ':vibration:processDebugJavaRes', task  
+':app:mergeDebugJavaResource', task ':app:checkDebugDuplicateClasses', task ':app:mergeExtDexDebug', task ':just_audio:bundleLibRuntimeToDirDebug', task
+':audio_session:bundleLibRuntimeToDirDebug', task ':audioplayers_android:bundleLibRuntimeToDirDebug', task ':device_info_plus:bundleLibRuntimeToDirDebug', task
+':flutter_blue_plus_android:bundleLibRuntimeToDirDebug', task ':flutter_local_notifications:bundleLibRuntimeToDirDebug', task ':fluttertoast:bundleLibRuntimeToDirDebug', task
+':path_provider_android:bundleLibRuntimeToDirDebug', task ':permission_handler_android:bundleLibRuntimeToDirDebug', task ':vibration:bundleLibRuntimeToDirDebug', task
+':app:mergeLibDexDebug', task ':app:mergeProjectDexDebug', task ':app:configureCMakeDebug[arm64-v8a]', task ':app:buildCMakeDebug[arm64-v8a]', task
+':app:configureCMakeDebug[armeabi-v7a]', task ':app:buildCMakeDebug[armeabi-v7a]', task ':app:configureCMakeDebug[x86_64]', task ':app:buildCMakeDebug[x86_64]', task
+':app:mergeDebugJniLibFolders', task ':audio_session:mergeDebugJniLibFolders', task ':audio_session:mergeDebugNativeLibs', task ':audio_session:copyDebugJniLibsProjectOnly', task
+':audioplayers_android:mergeDebugJniLibFolders', task ':audioplayers_android:mergeDebugNativeLibs', task ':audioplayers_android:copyDebugJniLibsProjectOnly', task
+':device_info_plus:mergeDebugJniLibFolders', task ':device_info_plus:mergeDebugNativeLibs', task ':device_info_plus:copyDebugJniLibsProjectOnly', task
+':flutter_blue_plus_android:mergeDebugJniLibFolders', task ':flutter_blue_plus_android:mergeDebugNativeLibs', task ':flutter_blue_plus_android:copyDebugJniLibsProjectOnly', task
+':flutter_local_notifications:mergeDebugJniLibFolders', task ':flutter_local_notifications:mergeDebugNativeLibs', task ':flutter_local_notifications:copyDebugJniLibsProjectOnly', task    
+':fluttertoast:mergeDebugJniLibFolders', task ':fluttertoast:mergeDebugNativeLibs', task ':fluttertoast:copyDebugJniLibsProjectOnly', task ':just_audio:mergeDebugJniLibFolders', task     
+':just_audio:mergeDebugNativeLibs', task ':just_audio:copyDebugJniLibsProjectOnly', task ':path_provider_android:mergeDebugJniLibFolders', task
+':path_provider_android:mergeDebugNativeLibs', task ':path_provider_android:copyDebugJniLibsProjectOnly', task ':permission_handler_android:mergeDebugJniLibFolders', task
+':permission_handler_android:mergeDebugNativeLibs', task ':permission_handler_android:copyDebugJniLibsProjectOnly', task ':vibration:mergeDebugJniLibFolders', task
+':vibration:mergeDebugNativeLibs', task ':vibration:copyDebugJniLibsProjectOnly', task ':app:mergeDebugNativeLibs', task ':app:stripDebugDebugSymbols', task ':app:validateSigningDebug',  
+task ':app:writeDebugAppMetadata', task ':app:writeDebugSigningConfigVersions', task ':app:packageDebug', task ':app:createDebugApkListingFileRedirect', task ':app:assembleDebug', task   
+':audio_session:stripDebugDebugSymbols', task ':audio_session:copyDebugJniLibsProjectAndLocalJars', task ':audio_session:extractDebugAnnotations', task
+':audio_session:extractDeepLinksForAarDebug', task ':audio_session:mergeDebugGeneratedProguardFiles', task ':audio_session:mergeDebugConsumerProguardFiles', task
+':audio_session:prepareDebugArtProfile', task ':audio_session:prepareLintJarForPublish', task ':audio_session:mergeDebugJavaResource', task ':audio_session:syncDebugLibJars', task        
+':audio_session:bundleDebugAar', task ':audio_session:assembleDebug', task ':audioplayers_android:stripDebugDebugSymbols', task
+':audioplayers_android:copyDebugJniLibsProjectAndLocalJars', task ':audioplayers_android:extractDebugAnnotations', task ':audioplayers_android:extractDeepLinksForAarDebug', task
+':audioplayers_android:mergeDebugGeneratedProguardFiles', task ':audioplayers_android:mergeDebugConsumerProguardFiles', task ':audioplayers_android:prepareDebugArtProfile', task
+':audioplayers_android:prepareLintJarForPublish', task ':audioplayers_android:mergeDebugJavaResource', task ':audioplayers_android:syncDebugLibJars', task
+':audioplayers_android:bundleDebugAar', task ':audioplayers_android:assembleDebug', task ':device_info_plus:stripDebugDebugSymbols', task
+':device_info_plus:copyDebugJniLibsProjectAndLocalJars', task ':device_info_plus:extractDebugAnnotations', task ':device_info_plus:extractDeepLinksForAarDebug', task
+':device_info_plus:mergeDebugGeneratedProguardFiles', task ':device_info_plus:mergeDebugConsumerProguardFiles', task ':device_info_plus:prepareDebugArtProfile', task
+':device_info_plus:prepareLintJarForPublish', task ':device_info_plus:mergeDebugJavaResource', task ':device_info_plus:syncDebugLibJars', task ':device_info_plus:bundleDebugAar', task    
+':device_info_plus:assembleDebug', task ':flutter_blue_plus_android:stripDebugDebugSymbols', task ':flutter_blue_plus_android:copyDebugJniLibsProjectAndLocalJars', task
+':flutter_blue_plus_android:extractDebugAnnotations', task ':flutter_blue_plus_android:extractDeepLinksForAarDebug', task ':flutter_blue_plus_android:mergeDebugGeneratedProguardFiles',   
+task ':flutter_blue_plus_android:mergeDebugConsumerProguardFiles', task ':flutter_blue_plus_android:prepareDebugArtProfile', task ':flutter_blue_plus_android:prepareLintJarForPublish',   
+task ':flutter_blue_plus_android:mergeDebugJavaResource', task ':flutter_blue_plus_android:syncDebugLibJars', task ':flutter_blue_plus_android:bundleDebugAar', task
+':flutter_blue_plus_android:assembleDebug', task ':flutter_local_notifications:stripDebugDebugSymbols', task ':flutter_local_notifications:copyDebugJniLibsProjectAndLocalJars', task      
+':flutter_local_notifications:extractDebugAnnotations', task ':flutter_local_notifications:extractDeepLinksForAarDebug', task
+':flutter_local_notifications:mergeDebugGeneratedProguardFiles', task ':flutter_local_notifications:mergeDebugConsumerProguardFiles', task
+':flutter_local_notifications:prepareDebugArtProfile', task ':flutter_local_notifications:prepareLintJarForPublish', task ':flutter_local_notifications:mergeDebugJavaResource', task      
+':flutter_local_notifications:syncDebugLibJars', task ':flutter_local_notifications:bundleDebugAar', task ':flutter_local_notifications:assembleDebug', task
+':fluttertoast:stripDebugDebugSymbols', task ':fluttertoast:copyDebugJniLibsProjectAndLocalJars', task ':fluttertoast:extractDebugAnnotations', task
+':fluttertoast:extractDeepLinksForAarDebug', task ':fluttertoast:mergeDebugGeneratedProguardFiles', task ':fluttertoast:mergeDebugConsumerProguardFiles', task
+':fluttertoast:prepareDebugArtProfile', task ':fluttertoast:prepareLintJarForPublish', task ':fluttertoast:mergeDebugJavaResource', task ':fluttertoast:syncDebugLibJars', task
+':fluttertoast:bundleDebugAar', task ':fluttertoast:assembleDebug', task ':just_audio:stripDebugDebugSymbols', task ':just_audio:copyDebugJniLibsProjectAndLocalJars', task
+':just_audio:extractDebugAnnotations', task ':just_audio:extractDeepLinksForAarDebug', task ':just_audio:mergeDebugGeneratedProguardFiles', task
+':just_audio:mergeDebugConsumerProguardFiles', task ':just_audio:prepareDebugArtProfile', task ':just_audio:prepareLintJarForPublish', task ':just_audio:mergeDebugJavaResource', task     
+':just_audio:syncDebugLibJars', task ':just_audio:bundleDebugAar', task ':just_audio:assembleDebug', task ':path_provider_android:stripDebugDebugSymbols', task
+':path_provider_android:copyDebugJniLibsProjectAndLocalJars', task ':path_provider_android:extractDebugAnnotations', task ':path_provider_android:extractDeepLinksForAarDebug', task       
+':path_provider_android:mergeDebugGeneratedProguardFiles', task ':path_provider_android:mergeDebugConsumerProguardFiles', task ':path_provider_android:prepareDebugArtProfile', task       
+':path_provider_android:prepareLintJarForPublish', task ':path_provider_android:mergeDebugJavaResource', task ':path_provider_android:syncDebugLibJars', task
+':path_provider_android:bundleDebugAar', task ':path_provider_android:assembleDebug', task ':permission_handler_android:stripDebugDebugSymbols', task
+':permission_handler_android:copyDebugJniLibsProjectAndLocalJars', task ':permission_handler_android:extractDebugAnnotations', task
+':permission_handler_android:extractDeepLinksForAarDebug', task ':permission_handler_android:mergeDebugGeneratedProguardFiles', task
+':permission_handler_android:mergeDebugConsumerProguardFiles', task ':permission_handler_android:prepareDebugArtProfile', task ':permission_handler_android:prepareLintJarForPublish', task':permission_handler_android:mergeDebugJavaResource', task ':permission_handler_android:syncDebugLibJars', task ':permission_handler_android:bundleDebugAar', task
+':permission_handler_android:assembleDebug', task ':vibration:stripDebugDebugSymbols', task ':vibration:copyDebugJniLibsProjectAndLocalJars', task ':vibration:extractDebugAnnotations',   
+task ':vibration:extractDeepLinksForAarDebug', task ':vibration:mergeDebugGeneratedProguardFiles', task ':vibration:mergeDebugConsumerProguardFiles', task
+':vibration:prepareDebugArtProfile', task ':vibration:prepareLintJarForPublish', task ':vibration:mergeDebugJavaResource', task ':vibration:syncDebugLibJars', task
+':vibration:bundleDebugAar', task ':vibration:assembleDebug']
+
+[+6713 ms] All projects evaluated. 
+[+2004 ms] Tasks to be executed: [task ':app:DebugMinSdkCheck', task ':app:preBuild', task ':app:preDebugBuild', task 
+':app:mergeDebugNativeDebugMetadata', task ':app:checkKotlinGradlePluginConfigurationErrors', task ':app:compileFlutterBuildDebug', task       
+':app:packJniLibsflutterBuildDebug', task ':app:dataBindingMergeDependencyArtifactsDebug', task ':app:generateDebugResValues', task
+':app:generateDebugResources', task ':app:mergeDebugResources', task ':app:packageDebugResources', task ':app:parseDebugLocalResources', task  
+':app:dataBindingGenBaseClassesDebug', task ':app:generateDebugBuildConfig', task ':app:checkDebugAarMetadata', task
+':app:cleanMergeDebugAssets', task ':app:mergeDebugShaders', task ':app:compileDebugShaders', task ':app:generateDebugAssets', task
+':app:mergeDebugAssets', task ':app:copyFlutterAssetsDebug', task ':app:mapDebugSourceSetPaths', task
+':app:createDebugCompatibleScreenManifests', task ':app:extractDeepLinksDebug', task ':app:processDebugMainManifest', task
+':app:outputDebugAppLinkSettings', task ':app:processDebugManifest', task ':app:processDebugManifestForPackage', task
+':app:processDebugResources', task ':app:compileDebugKotlin', task ':app:javaPreCompileDebug', task ':app:compileDebugJavaWithJavac', task     
+':app:compressDebugAssets', task ':app:l8DexDesugarLibDebug', task ':app:desugarDebugFileDependencies', task ':app:dexBuilderDebug', task      
+':app:mergeDebugGlobalSynthetics', task ':app:processDebugJavaRes', task ':app:mergeDebugJavaResource', task ':app:checkDebugDuplicateClasses',
+task ':app:mergeExtDexDebug', task ':app:mergeLibDexDebug', task ':app:mergeProjectDexDebug', task ':app:configureCMakeDebug[arm64-v8a]', task 
+':app:buildCMakeDebug[arm64-v8a]', task ':app:configureCMakeDebug[armeabi-v7a]', task ':app:buildCMakeDebug[armeabi-v7a]', task
+':app:configureCMakeDebug[x86_64]', task ':app:buildCMakeDebug[x86_64]', task ':app:mergeDebugJniLibFolders', task ':app:mergeDebugNativeLibs',
+task ':app:stripDebugDebugSymbols', task ':app:validateSigningDebug', task ':app:writeDebugAppMetadata', task
+':app:writeDebugSigningConfigVersions', task ':app:packageDebug', task ':app:createDebugApkListingFileRedirect', task ':app:assembleDebug']    
+[ +105 ms] Tasks that were excluded: [] 
+
+flutter clean
+flutter pub get
+flutter run
+
+
+
+ Tasks to be executed: [task ':app:DebugMinSdkCheck', task ':app:preBuild', task ':app:preDebugBuild', task 
+':app:mergeDebugNativeDebugMetadata', task ':app:checkKotlinGradlePluginConfigurationErrors', task ':app:compileFlutterBuildDebug', task
+':app:packJniLibsflutterBuildDebug', task ':app:dataBindingMergeDependencyArtifactsDebug', task ':app:generateDebugResValues', task
+':app:generateDebugResources', task ':audio_session:preBuild', task ':audio_session:preDebugBuild', task ':audio_session:generateDebugResValues',task ':audio_session:generateDebugResources', task ':audio_session:packageDebugResources', task ':audioplayers_android:preBuild', task
+':audioplayers_android:preDebugBuild', task ':audioplayers_android:generateDebugResValues', task ':audioplayers_android:generateDebugResources', 
+task ':audioplayers_android:packageDebugResources', task ':device_info_plus:preBuild', task ':device_info_plus:preDebugBuild', task
+':device_info_plus:generateDebugResValues', task ':device_info_plus:generateDebugResources', task ':device_info_plus:packageDebugResources', task':flutter_blue_plus_android:preBuild', task ':flutter_blue_plus_android:preDebugBuild', task ':flutter_blue_plus_android:generateDebugResValues',task ':flutter_blue_plus_android:generateDebugResources', task ':flutter_blue_plus_android:packageDebugResources', task
+':path_provider_android:preBuild', task ':path_provider_android:preDebugBuild', task ':path_provider_android:generateDebugResValues', task       
+':path_provider_android:generateDebugResources', task ':path_provider_android:packageDebugResources', task
+':permission_handler_android:preBuild', task ':permission_handler_android:preDebugBuild', task
+':permission_handler_android:generateDebugResValues', task ':permission_handler_android:generateDebugResources', task
+':permission_handler_android:packageDebugResources', task ':app:mergeDebugResources', task ':app:packageDebugResources', task
+':app:parseDebugLocalResources', task ':audio_session:parseDebugLocalResources', task ':audio_session:generateDebugRFile', task
+':audioplayers_android:parseDebugLocalResources', task ':audioplayers_android:generateDebugRFile', task
+':device_info_plus:parseDebugLocalResources', task ':device_info_plus:generateDebugRFile', task
+':flutter_blue_plus_android:parseDebugLocalResources', task ':flutter_blue_plus_android:generateDebugRFile', task
+':path_provider_android:parseDebugLocalResources', task ':path_provider_android:generateDebugRFile', task
+':permission_handler_android:parseDebugLocalResources', task ':permission_handler_android:generateDebugRFile', task
+':app:dataBindingGenBaseClassesDebug', task ':app:generateDebugBuildConfig', task ':audio_session:writeDebugAarMetadata', task
+':audioplayers_android:writeDebugAarMetadata', task ':device_info_plus:writeDebugAarMetadata', task
+':flutter_blue_plus_android:writeDebugAarMetadata', task ':path_provider_android:writeDebugAarMetadata', task
+':permission_handler_android:writeDebugAarMetadata', task ':app:checkDebugAarMetadata', task ':app:cleanMergeDebugAssets', task
+':app:mergeDebugShaders', task ':app:compileDebugShaders', task ':app:generateDebugAssets', task ':audio_session:mergeDebugShaders', task        
+':audio_session:compileDebugShaders', task ':audio_session:generateDebugAssets', task ':audio_session:mergeDebugAssets', task
+':audioplayers_android:mergeDebugShaders', task ':audioplayers_android:compileDebugShaders', task ':audioplayers_android:generateDebugAssets',   
+task ':audioplayers_android:mergeDebugAssets', task ':device_info_plus:mergeDebugShaders', task ':device_info_plus:compileDebugShaders', task    
+':device_info_plus:generateDebugAssets', task ':device_info_plus:mergeDebugAssets', task ':flutter_blue_plus_android:mergeDebugShaders', task    
+':flutter_blue_plus_android:compileDebugShaders', task ':flutter_blue_plus_android:generateDebugAssets', task
+':flutter_blue_plus_android:mergeDebugAssets', task ':path_provider_android:mergeDebugShaders', task
+':path_provider_android:compileDebugShaders', task ':path_provider_android:generateDebugAssets', task ':path_provider_android:mergeDebugAssets', 
+task ':permission_handler_android:mergeDebugShaders', task ':permission_handler_android:compileDebugShaders', task
+':permission_handler_android:generateDebugAssets', task ':permission_handler_android:mergeDebugAssets', task ':app:mergeDebugAssets', task       
+':app:copyFlutterAssetsDebug', task ':app:mapDebugSourceSetPaths', task ':app:createDebugCompatibleScreenManifests', task
+':app:extractDeepLinksDebug', task ':audio_session:extractDeepLinksDebug', task ':audio_session:processDebugManifest', task
+':audioplayers_android:extractDeepLinksDebug', task ':audioplayers_android:processDebugManifest', task ':device_info_plus:extractDeepLinksDebug',task ':device_info_plus:processDebugManifest', task ':flutter_blue_plus_android:extractDeepLinksDebug', task
+':flutter_blue_plus_android:processDebugManifest', task ':path_provider_android:extractDeepLinksDebug', task
+':path_provider_android:processDebugManifest', task ':permission_handler_android:extractDeepLinksDebug', task
+':permission_handler_android:processDebugManifest', task ':app:processDebugMainManifest', task ':app:outputDebugAppLinkSettings', task
+':app:processDebugManifest', task ':app:processDebugManifestForPackage', task ':audio_session:compileDebugLibraryResources', task
+':audioplayers_android:compileDebugLibraryResources', task ':device_info_plus:compileDebugLibraryResources', task
+':flutter_blue_plus_android:compileDebugLibraryResources', task ':path_provider_android:compileDebugLibraryResources', task
+':permission_handler_android:compileDebugLibraryResources', task ':app:processDebugResources', task ':audio_session:javaPreCompileDebug', task   
+':audio_session:compileDebugJavaWithJavac', task ':audio_session:bundleLibCompileToJarDebug', task
+':audioplayers_android:checkKotlinGradlePluginConfigurationErrors', task ':audioplayers_android:compileDebugKotlin', task
+':audioplayers_android:javaPreCompileDebug', task ':audioplayers_android:compileDebugJavaWithJavac', task
+':audioplayers_android:bundleLibCompileToJarDebug', task ':device_info_plus:checkKotlinGradlePluginConfigurationErrors', task
+':device_info_plus:compileDebugKotlin', task ':device_info_plus:javaPreCompileDebug', task ':device_info_plus:compileDebugJavaWithJavac', task   
+':device_info_plus:bundleLibCompileToJarDebug', task ':flutter_blue_plus_android:javaPreCompileDebug', task
+':flutter_blue_plus_android:compileDebugJavaWithJavac', task ':flutter_blue_plus_android:bundleLibCompileToJarDebug', task
+':path_provider_android:javaPreCompileDebug', task ':path_provider_android:compileDebugJavaWithJavac', task
+':path_provider_android:bundleLibCompileToJarDebug', task ':permission_handler_android:javaPreCompileDebug', task
+':permission_handler_android:compileDebugJavaWithJavac', task ':permission_handler_android:bundleLibCompileToJarDebug', task
+':app:compileDebugKotlin', task ':app:javaPreCompileDebug', task ':app:compileDebugJavaWithJavac', task ':app:compressDebugAssets', task
+':app:l8DexDesugarLibDebug', task ':audio_session:bundleLibRuntimeToJarDebug', task ':audioplayers_android:bundleLibRuntimeToJarDebug', task     
+':device_info_plus:bundleLibRuntimeToJarDebug', task ':flutter_blue_plus_android:bundleLibRuntimeToJarDebug', task
+':path_provider_android:bundleLibRuntimeToJarDebug', task ':permission_handler_android:bundleLibRuntimeToJarDebug', task
+':app:desugarDebugFileDependencies', task ':app:dexBuilderDebug', task ':app:mergeDebugGlobalSynthetics', task ':app:processDebugJavaRes', task  
+':audio_session:processDebugJavaRes', task ':audioplayers_android:processDebugJavaRes', task ':device_info_plus:processDebugJavaRes', task       
+':flutter_blue_plus_android:processDebugJavaRes', task ':path_provider_android:processDebugJavaRes', task
+':permission_handler_android:processDebugJavaRes', task ':app:mergeDebugJavaResource', task ':app:checkDebugDuplicateClasses', task
+':app:mergeExtDexDebug', task ':audio_session:bundleLibRuntimeToDirDebug', task ':audioplayers_android:bundleLibRuntimeToDirDebug', task
+':device_info_plus:bundleLibRuntimeToDirDebug', task ':flutter_blue_plus_android:bundleLibRuntimeToDirDebug', task
+':path_provider_android:bundleLibRuntimeToDirDebug', task ':permission_handler_android:bundleLibRuntimeToDirDebug', task ':app:mergeLibDexDebug',task ':app:mergeProjectDexDebug', task ':app:configureCMakeDebug[arm64-v8a]', task ':app:buildCMakeDebug[arm64-v8a]', task
+':app:configureCMakeDebug[armeabi-v7a]', task ':app:buildCMakeDebug[armeabi-v7a]', task ':app:configureCMakeDebug[x86_64]', task
+':app:buildCMakeDebug[x86_64]', task ':app:mergeDebugJniLibFolders', task ':audio_session:mergeDebugJniLibFolders', task
+':audio_session:mergeDebugNativeLibs', task ':audio_session:copyDebugJniLibsProjectOnly', task ':audioplayers_android:mergeDebugJniLibFolders',  
+task ':audioplayers_android:mergeDebugNativeLibs', task ':audioplayers_android:copyDebugJniLibsProjectOnly', task
+':device_info_plus:mergeDebugJniLibFolders', task ':device_info_plus:mergeDebugNativeLibs', task ':device_info_plus:copyDebugJniLibsProjectOnly',task ':flutter_blue_plus_android:mergeDebugJniLibFolders', task ':flutter_blue_plus_android:mergeDebugNativeLibs', task
+':flutter_blue_plus_android:copyDebugJniLibsProjectOnly', task ':path_provider_android:mergeDebugJniLibFolders', task
+':path_provider_android:mergeDebugNativeLibs', task ':path_provider_android:copyDebugJniLibsProjectOnly', task
+':permission_handler_android:mergeDebugJniLibFolders', task ':permission_handler_android:mergeDebugNativeLibs', task
+':permission_handler_android:copyDebugJniLibsProjectOnly', task ':app:mergeDebugNativeLibs', task ':app:stripDebugDebugSymbols', task
+':app:validateSigningDebug', task ':app:writeDebugAppMetadata', task ':app:writeDebugSigningConfigVersions', task ':app:packageDebug', task      
+':app:createDebugApkListingFileRedirect', task ':app:assembleDebug', task ':audio_session:stripDebugDebugSymbols', task
+':audio_session:copyDebugJniLibsProjectAndLocalJars', task ':audio_session:extractDebugAnnotations', task
+':audio_session:extractDeepLinksForAarDebug', task ':audio_session:mergeDebugGeneratedProguardFiles', task
+':audio_session:mergeDebugConsumerProguardFiles', task ':audio_session:prepareDebugArtProfile', task ':audio_session:prepareLintJarForPublish',  
+task ':audio_session:mergeDebugJavaResource', task ':audio_session:syncDebugLibJars', task ':audio_session:bundleDebugAar', task
+':audio_session:assembleDebug', task ':audioplayers_android:stripDebugDebugSymbols', task
+':audioplayers_android:copyDebugJniLibsProjectAndLocalJars', task ':audioplayers_android:extractDebugAnnotations', task
+':audioplayers_android:extractDeepLinksForAarDebug', task ':audioplayers_android:mergeDebugGeneratedProguardFiles', task
+':audioplayers_android:mergeDebugConsumerProguardFiles', task ':audioplayers_android:prepareDebugArtProfile', task
+':audioplayers_android:prepareLintJarForPublish', task ':audioplayers_android:mergeDebugJavaResource', task
+':audioplayers_android:syncDebugLibJars', task ':audioplayers_android:bundleDebugAar', task ':audioplayers_android:assembleDebug', task
+':device_info_plus:stripDebugDebugSymbols', task ':device_info_plus:copyDebugJniLibsProjectAndLocalJars', task
+':device_info_plus:extractDebugAnnotations', task ':device_info_plus:extractDeepLinksForAarDebug', task
+':device_info_plus:mergeDebugGeneratedProguardFiles', task ':device_info_plus:mergeDebugConsumerProguardFiles', task
+':device_info_plus:prepareDebugArtProfile', task ':device_info_plus:prepareLintJarForPublish', task ':device_info_plus:mergeDebugJavaResource',  
+task ':device_info_plus:syncDebugLibJars', task ':device_info_plus:bundleDebugAar', task ':device_info_plus:assembleDebug', task
+':flutter_blue_plus_android:stripDebugDebugSymbols', task ':flutter_blue_plus_android:copyDebugJniLibsProjectAndLocalJars', task
+':flutter_blue_plus_android:extractDebugAnnotations', task ':flutter_blue_plus_android:extractDeepLinksForAarDebug', task
+':flutter_blue_plus_android:mergeDebugGeneratedProguardFiles', task ':flutter_blue_plus_android:mergeDebugConsumerProguardFiles', task
+':flutter_blue_plus_android:prepareDebugArtProfile', task ':flutter_blue_plus_android:prepareLintJarForPublish', task
+':flutter_blue_plus_android:mergeDebugJavaResource', task ':flutter_blue_plus_android:syncDebugLibJars', task
+':flutter_blue_plus_android:bundleDebugAar', task ':flutter_blue_plus_android:assembleDebug', task
+':path_provider_android:stripDebugDebugSymbols', task ':path_provider_android:copyDebugJniLibsProjectAndLocalJars', task
+':path_provider_android:extractDebugAnnotations', task ':path_provider_android:extractDeepLinksForAarDebug', task
+':path_provider_android:mergeDebugGeneratedProguardFiles', task ':path_provider_android:mergeDebugConsumerProguardFiles', task
+':path_provider_android:prepareDebugArtProfile', task ':path_provider_android:prepareLintJarForPublish', task
+':path_provider_android:mergeDebugJavaResource', task ':path_provider_android:syncDebugLibJars', task ':path_provider_android:bundleDebugAar',   
+task ':path_provider_android:assembleDebug', task ':permission_handler_android:stripDebugDebugSymbols', task
+':permission_handler_android:copyDebugJniLibsProjectAndLocalJars', task ':permission_handler_android:extractDebugAnnotations', task
+':permission_handler_android:extractDeepLinksForAarDebug', task ':permission_handler_android:mergeDebugGeneratedProguardFiles', task
+':permission_handler_android:mergeDebugConsumerProguardFiles', task ':permission_handler_android:prepareDebugArtProfile', task
+':permission_handler_android:prepareLintJarForPublish', task ':permission_handler_android:mergeDebugJavaResource', task
+':permission_handler_android:syncDebugLibJars', task ':permission_handler_android:bundleDebugAar', task
+':permission_handler_android:assembleDebug']
+
+
+[ +33 ms] This was attempt #207. Will retry in 0:00:01.600000.
+[+2610 ms] Exception attempting to connect to the VM Service: SocketException: The remote computer refused the network connection (OS Error: The
+remote computer refused the network connection, errno = 1225), address = 127.0.0.1, port = 50985
+[ +2 ms] This was attempt #208. Will retry in 0:00:01.600000.
+[+2625 ms] Exception attempting to connect to the VM Service: SocketException: The remote computer refused the network connection (OS Error: The
+remote computer refused the network connection, errno = 1225), address = 127.0.0.1, port = 50989
+[ +3 ms] This was attempt #209. Will retry in 0:00:01.600000.
+[+2623 ms] Exception attempting to connect to the VM Service: SocketException: The remote computer refused the network connection (OS Error: The
+remote computer refused the network connection, errno = 1225), address = 127.0.0.1, port = 50999
+[ +8 ms] This was attempt #210. Will retry in 0:00:01.600000.
+[+2754 ms] Exception attempting to connect to the VM Service: SocketException: The remote computer refused the network connection (OS Error: The
+remote computer refused the network connection, errno = 1225), address = 127.0.0.1, port = 51006
+[ +2 ms] This was attempt #211. Will retry in 0:00:01.600000.
+[+2627 ms] Exception attempting to connect to the VM Service: SocketException: The remote computer refused the network connection (OS Error: The
+remote computer refused the network connection, errno = 1225), address = 127.0.0.1, port = 51007
+[ +18 ms] This was attempt #212. Will retry in 0:00:01.600000.
+[+2658 ms] Exception attempting to connect to the VM Service: SocketException: The remote computer refused the network connection (OS Error: The
+remote computer refused the network connection, errno = 1225), address = 127.0.0.1, port = 51008
+[ +3 ms] This was attempt #213. Will retry in 0:00:01.600000.
+[+2682 ms] Exception attempting to connect to the VM Service: SocketException: The remote computer refused the network connection (OS Error: The
+remote computer refused the network connection, errno = 1225), address = 127.0.0.1, port = 51011
+[ +25 ms] This was attempt #214. Will retry in 0:00:01.600000.
+[+2630 ms] Exception attempting to connect to the VM Service: SocketException: The remote computer refused the network connection (OS Error: The
+remote computer refused the network connection, errno = 1225), address = 127.0.0.1, port = 51012
+[ +3 ms] This was attempt #215. Will retry in 0:00:01.600000.
+[+2630 ms] Exception attempting to connect to the VM Service: SocketException: The remote computer refused the network connection (OS Error: The
+ans:
+
+
+Your log shows Flutter is retrying to attach to the app’s Dart VM, so I’ll run quick device/ADB checks to identify whether this is an app startup crash or USB/ADB forwarding issue.
+
+adb devices
+ Enable shell integration to improve command detection
+
+flutter --version; flutter doctor -v
+ Enable shell integration to improve command detection
+
+adb devices; flutter devices
+ Enable shell integration to improve command detection
+
+This log means one thing: app launches, but Dart VM service inside app is not starting, so Flutter cannot attach (it keeps retrying on 127.0.0.1:* ports).
+
+Most common root cause is native startup crash (before Flutter engine is ready), not your UI code.
+
+Do this exact fix sequence
+
+Stop run: press Ctrl + C.
+Run:
+flutter clean
+flutter pub get
+adb uninstall com.example.app_flu_bluetooth_call_song
+adb kill-server
+adb start-server
+Start fresh debug run:
+flutter run -d 065373113D026495 -v
+Get the real crash reason (important)
+
+In another terminal, run:
+adb logcat -c
+adb logcat | findstr /i "FATAL EXCEPTION AndroidRuntime flutter"
+Then launch app again.
+The first FATAL EXCEPTION block will show exact failure line/class.
+Why this happens on your case
+
+You added native MainActivity telephony/audio code; if any native init crashes, VM service never opens, causing this exact repeated socket-refused loop.
+Paste the first FATAL EXCEPTION block here, and I’ll give you the exact code-level fix immediately.

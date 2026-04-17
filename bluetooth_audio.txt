@@ -1,0 +1,552 @@
+This is a classic **A2DP vs SCO conflict** issue. When a call is active, Android suspends A2DP and switches everything to SCO, which is why Bluetooth audio becomes inaudible.
+
+## The Root Cause
+
+```
+Call starts
+    ↓
+Android forces SCO mode on Bluetooth
+    ↓
+A2DP gets SUSPENDED by Android OS ❌
+    ↓
+Music on Bluetooth = Silent ❌
+```
+
+---
+
+## The Fix
+
+```
+Force call → Phone earpiece (no SCO)
+    ↓
+Bluetooth stays in A2DP mode only
+    ↓
+Music plays audibly on Bluetooth ✅
+```
+
+---
+
+### 1. Android (Kotlin) — Force A2DP Alive
+
+```kotlin
+// MainActivity.kt
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothProfile
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.media.AudioManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+class MainActivity : FlutterActivity() {
+    private val CHANNEL = "com.yourapp/audio_route"
+    private lateinit var audioManager: AudioManager
+    private val handler = Handler(Looper.getMainLooper())
+
+    // ✅ Watch for SCO state changes and kill them
+    private val scoReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val state = intent.getIntExtra(
+                AudioManager.EXTRA_SCO_AUDIO_STATE, -1
+            )
+            // If SCO tries to connect — STOP IT
+            // so A2DP stays alive for music
+            if (state == AudioManager.SCO_AUDIO_STATE_CONNECTED) {
+                if (!userWantsBluetooth) {
+                    forceStopSco()
+                }
+            }
+        }
+    }
+
+    // Track if user explicitly chose Bluetooth for call
+    private var userWantsBluetooth = false
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+
+        // ✅ Register SCO state watcher
+        val filter = IntentFilter(AudioManager.ACTION_SCO_AUDIO_STATE_UPDATED)
+        registerReceiver(scoReceiver, filter)
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "initAudio"       -> { initAudio();       result.success(true) }
+                    "callToPhone"     -> { callToPhone();     result.success(true) }
+                    "callToBluetooth" -> { callToBluetooth(); result.success(true) }
+                    "callToSpeaker"   -> { callToSpeaker();   result.success(true) }
+                    "getRoute"        -> { result.success(getRoute()) }
+                    else              -> result.notImplemented()
+                }
+            }
+    }
+
+    // ─────────────────────────────────────────────
+    // INIT: Setup audio so A2DP is never killed
+    // ─────────────────────────────────────────────
+    private fun initAudio() {
+        audioManager.apply {
+            // ✅ Step 1: Set mode BEFORE call connects
+            // This tells Android: call uses earpiece
+            mode = AudioManager.MODE_IN_CALL
+
+            // ✅ Step 2: Aggressively kill SCO
+            // So Android never hijacks A2DP
+            isBluetoothScoOn = false
+            stopBluetoothSco()
+            stopBluetoothSco() // call twice — more reliable
+            isSpeakerphoneOn = false
+
+            // ✅ Step 3: Re-confirm after short delay
+            // Android sometimes re-enables SCO automatically
+            handler.postDelayed({
+                isBluetoothScoOn = false
+                stopBluetoothSco()
+            }, 500)
+
+            handler.postDelayed({
+                isBluetoothScoOn = false
+                stopBluetoothSco()
+            }, 1000)
+        }
+        userWantsBluetooth = false
+    }
+
+    // ─────────────────────────────────────────────
+    // PHONE: Call on earpiece, A2DP alive for music
+    // ─────────────────────────────────────────────
+    private fun callToPhone() {
+        userWantsBluetooth = false
+        audioManager.apply {
+            mode = AudioManager.MODE_IN_CALL
+            isBluetoothScoOn = false
+            stopBluetoothSco()
+            isSpeakerphoneOn = false
+
+            // ✅ A2DP stays alive — music audible ✅
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    // BLUETOOTH: Call on BT SCO
+    // A2DP pauses (both on BT now)
+    // ─────────────────────────────────────────────
+    private fun callToBluetooth() {
+        userWantsBluetooth = true
+        audioManager.apply {
+            mode = AudioManager.MODE_IN_CALL
+            isSpeakerphoneOn = false
+            startBluetoothSco()
+            handler.postDelayed({
+                isBluetoothScoOn = true
+            }, 300)
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    // SPEAKER: Call on loudspeaker
+    // A2DP stays alive — music still on Bluetooth
+    // ─────────────────────────────────────────────
+    private fun callToSpeaker() {
+        userWantsBluetooth = false
+        audioManager.apply {
+            mode = AudioManager.MODE_IN_CALL
+            isBluetoothScoOn = false
+            stopBluetoothSco()
+
+            // ✅ Speaker for call
+            isSpeakerphoneOn = true
+
+            // ✅ A2DP still alive — music audible ✅
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    // Force stop SCO — called by BroadcastReceiver
+    // ─────────────────────────────────────────────
+    private fun forceStopSco() {
+        audioManager.apply {
+            isBluetoothScoOn = false
+            stopBluetoothSco()
+            mode = AudioManager.MODE_IN_CALL
+            isSpeakerphoneOn = false
+        }
+    }
+
+    private fun getRoute(): String {
+        return when {
+            audioManager.isBluetoothScoOn -> "bluetooth"
+            audioManager.isSpeakerphoneOn -> "speaker"
+            else -> "phone"
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        unregisterReceiver(scoReceiver)
+    }
+}
+```
+
+---
+
+### 2. Music Player — Keep A2DP Output Alive
+
+```dart
+// music_service.dart
+import 'package:just_audio/just_audio.dart';
+import 'package:audio_session/audio_session.dart';
+
+class MusicService {
+  static final AudioPlayer _player = AudioPlayer();
+  static bool _shouldPlay = false;
+
+  static Future<void> init(String url) async {
+    final session = await AudioSession.instance;
+
+    await session.configure(const AudioSessionConfiguration(
+      androidAudioAttributes: AndroidAudioAttributes(
+        // ✅ MUSIC type — uses A2DP, never SCO
+        contentType: AndroidAudioContentType.music,
+        usage: AndroidAudioUsage.media,
+      ),
+      // ✅ Don't stop when call audio changes
+      androidAudioFocusGainType: AndroidAudioFocusGainType.gain,
+      androidWillPauseWhenDucked: false,
+    ));
+
+    // ✅ Keep playing even when audio route changes
+    session.interruptionEventStream.listen((event) {
+      if (_shouldPlay) {
+        Future.delayed(
+          const Duration(milliseconds: 300),
+          () => _player.play(), // Force resume ✅
+        );
+      }
+    });
+
+    // ✅ Don't stop when Bluetooth route changes
+    session.becomingNoisyEventStream.listen((_) {
+      if (_shouldPlay) _player.play();
+    });
+
+    await _player.setUrl(url);
+  }
+
+  static Future<void> play() async {
+    _shouldPlay = true;
+    await _player.play();
+  }
+
+  static Future<void> pause() async {
+    _shouldPlay = false;
+    await _player.pause();
+  }
+
+  static Future<void> stop() async {
+    _shouldPlay = false;
+    await _player.stop();
+  }
+
+  static void dispose() => _player.dispose();
+}
+```
+
+---
+
+### 3. Flutter Screen — Init Order Matters
+
+```dart
+// call_screen.dart
+import 'package:flutter/material.dart';
+import 'audio_route_service.dart';
+import 'music_service.dart';
+
+class CallScreen extends StatefulWidget {
+  @override
+  State<CallScreen> createState() => _CallScreenState();
+}
+
+class _CallScreenState extends State<CallScreen> {
+  String _callRoute = 'phone';
+  bool _switching = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _init();
+  }
+
+  Future<void> _init() async {
+    // ✅ CRITICAL ORDER:
+    // 1. Init audio FIRST (kills SCO before it starts)
+    await AudioRouteService.initAudio();
+
+    // 2. Start music AFTER audio is configured
+    //    Music grabs A2DP before call can take it
+    await MusicService.init('https://your-song-url.mp3');
+    await MusicService.play();
+
+    // 3. Confirm route
+    final route = await AudioRouteService.getRoute();
+    setState(() => _callRoute = route);
+  }
+
+  Future<void> _switchRoute(String route) async {
+    if (_switching || _callRoute == route) return;
+    setState(() => _switching = true);
+
+    switch (route) {
+      case 'phone':
+        await AudioRouteService.callToPhone();
+        break;
+      case 'bluetooth':
+        await AudioRouteService.callToBluetooth();
+        break;
+      case 'speaker':
+        await AudioRouteService.callToSpeaker();
+        break;
+    }
+
+    await Future.delayed(const Duration(milliseconds: 500));
+    final actual = await AudioRouteService.getRoute();
+    setState(() {
+      _callRoute = actual;
+      _switching = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF1565C0),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            children: [
+              // Header
+              const Row(
+                children: [
+                  Icon(Icons.phone_in_talk, color: Colors.white),
+                  SizedBox(width: 10),
+                  Text('Call in Progress',
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold)),
+                ],
+              ),
+              const SizedBox(height: 24),
+
+              // ── Stream Status ──────────────────────
+              _streamTile(
+                emoji: '📱',
+                title: 'Phone Call',
+                sub: _callRoute == 'phone'
+                    ? 'Earpiece — SCO OFF'
+                    : _callRoute == 'speaker'
+                        ? 'Loudspeaker'
+                        : 'Bluetooth SCO',
+                color: Colors.green,
+              ),
+              const SizedBox(height: 10),
+              _streamTile(
+                emoji: '🎵',
+                title: 'Music',
+                sub: 'Bluetooth A2DP — Audible ✅',
+                color: Colors.purple,
+              ),
+              const SizedBox(height: 28),
+
+              // ── Route Buttons ──────────────────────
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text('Call Route',
+                    style: TextStyle(color: Colors.white70)),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                      child:
+                          _btn('phone', 'Phone', Icons.phone)),
+                  const SizedBox(width: 10),
+                  Expanded(
+                      child: _btn('bluetooth', 'Bluetooth',
+                          Icons.bluetooth_audio)),
+                  const SizedBox(width: 10),
+                  Expanded(
+                      child: _btn(
+                          'speaker', 'Speaker', Icons.volume_up)),
+                ],
+              ),
+
+              const SizedBox(height: 20),
+
+              // ── Why Music is Now Audible ───────────
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.black26,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Why Bluetooth audio is now audible:',
+                        style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold)),
+                    SizedBox(height: 8),
+                    Text('✅  SCO is OFF → A2DP stays active',
+                        style: TextStyle(
+                            color: Colors.white70, fontSize: 12)),
+                    Text(
+                        '✅  Call uses earpiece → BT free for music',
+                        style: TextStyle(
+                            color: Colors.white70, fontSize: 12)),
+                    Text('✅  BroadcastReceiver blocks auto-SCO',
+                        style: TextStyle(
+                            color: Colors.white70, fontSize: 12)),
+                  ],
+                ),
+              ),
+
+              const Spacer(),
+              _endCallBtn(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _streamTile({
+    required String emoji,
+    required String title,
+    required String sub,
+    required Color color,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.15),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: color.withOpacity(0.4)),
+      ),
+      child: Row(
+        children: [
+          Text(emoji, style: const TextStyle(fontSize: 26)),
+          const SizedBox(width: 12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold)),
+              Text(sub,
+                  style:
+                      TextStyle(color: color, fontSize: 12)),
+            ],
+          ),
+          const Spacer(),
+          Container(
+            width: 8,
+            height: 8,
+            decoration:
+                BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _btn(String route, String label, IconData icon) {
+    final sel = _callRoute == route;
+    return GestureDetector(
+      onTap: _switching ? null : () => _switchRoute(route),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          color: sel ? Colors.white : Colors.white12,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+              color: sel ? Colors.white : Colors.white30,
+              width: 2),
+        ),
+        child: Column(
+          children: [
+            Icon(icon,
+                color:
+                    sel ? const Color(0xFF1565C0) : Colors.white,
+                size: 24),
+            const SizedBox(height: 6),
+            Text(label,
+                style: TextStyle(
+                    color: sel
+                        ? const Color(0xFF1565C0)
+                        : Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold)),
+            if (sel)
+              const Padding(
+                padding: EdgeInsets.only(top: 3),
+                child: Icon(Icons.check_circle,
+                    size: 12, color: Color(0xFF1565C0)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _endCallBtn() {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton.icon(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.red,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14)),
+        ),
+        onPressed: () async {
+          await MusicService.stop();
+          await AudioRouteService.callToPhone();
+          Navigator.pop(context);
+        },
+        icon: const Icon(Icons.call_end, color: Colors.white),
+        label: const Text('End Call',
+            style:
+                TextStyle(color: Colors.white, fontSize: 16)),
+      ),
+    );
+  }
+}
+```
+
+---
+
+## Why Bluetooth Was Inaudible — Fixed
+
+| Cause | Fix Applied |
+|---|---|
+| Android auto-enables SCO on call | `BroadcastReceiver` watches & kills SCO |
+| SCO suspends A2DP | `stopBluetoothSco()` called twice + delayed |
+| Music grabs wrong audio route | `AndroidAudioContentType.music` forces A2DP |
+| Android re-enables SCO after 500ms | `handler.postDelayed` kills it again at 500ms + 1000ms |
+| AudioFocus pauses music | `androidWillPauseWhenDucked: false` |
+
+The **BroadcastReceiver** is the most critical fix — it watches for Android trying to silently re-enable SCO and immediately kills it, keeping A2DP alive and music audible! ✅

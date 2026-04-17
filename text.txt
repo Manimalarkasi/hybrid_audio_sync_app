@@ -1,0 +1,1482 @@
+[+7738 ms] Tasks to be executed: [task ':app:DebugMinSdkCheck', task ':app:preBuild', task ':app:preDebugBuild', task 
+':app:mergeDebugNativeDebugMetadata', task ':app:checkKotlinGradlePluginConfigurationErrors', task ':app:compileFlutterBuildDebug', task
+':app:packJniLibsflutterBuildDebug', task ':app:dataBindingMergeDependencyArtifactsDebug', task ':app:generateDebugResValues', task
+':app:generateDebugResources', task ':audio_session:preBuild', task ':audio_session:preDebugBuild', task ':audio_session:generateDebugResValues', 
+task ':audio_session:generateDebugResources', task ':audio_session:packageDebugResources', task ':audioplayers_android:preBuild', task
+':audioplayers_android:preDebugBuild', task ':audioplayers_android:generateDebugResValues', task ':audioplayers_android:generateDebugResources',  
+task ':audioplayers_android:packageDebugResources', task ':device_info_plus:preBuild', task ':device_info_plus:preDebugBuild', task
+':device_info_plus:generateDebugResValues', task ':device_info_plus:generateDebugResources', task ':device_info_plus:packageDebugResources', task 
+':file_picker:preBuild', task ':file_picker:preDebugBuild', task ':file_picker:generateDebugResValues', task
+':file_picker:generateDebugResources', task ':file_picker:packageDebugResources', task ':flutter_blue_plus_android:preBuild', task
+':flutter_blue_plus_android:preDebugBuild', task ':flutter_blue_plus_android:generateDebugResValues', task
+':flutter_blue_plus_android:generateDebugResources', task ':flutter_blue_plus_android:packageDebugResources', task ':flutter_contacts:preBuild',  
+task ':flutter_contacts:preDebugBuild', task ':flutter_contacts:generateDebugResValues', task ':flutter_contacts:generateDebugResources', task    
+':flutter_contacts:packageDebugResources', task ':flutter_local_notifications:preBuild', task ':flutter_local_notifications:preDebugBuild', task  
+':flutter_local_notifications:generateDebugResValues', task ':flutter_local_notifications:generateDebugResources', task
+':flutter_local_notifications:packageDebugResources', task ':flutter_plugin_android_lifecycle:preBuild', task
+':flutter_plugin_android_lifecycle:preDebugBuild', task ':flutter_plugin_android_lifecycle:generateDebugResValues', task
+':flutter_plugin_android_lifecycle:generateDebugResources', task ':flutter_plugin_android_lifecycle:packageDebugResources', task
+':path_provider_android:preBuild', task ':path_provider_android:preDebugBuild', task ':path_provider_android:generateDebugResValues', task        
+':path_provider_android:generateDebugResources', task ':path_provider_android:packageDebugResources', task ':permission_handler_android:preBuild',task ':permission_handler_android:preDebugBuild', task ':permission_handler_android:generateDebugResValues', task
+':permission_handler_android:generateDebugResources', task ':permission_handler_android:packageDebugResources', task ':app:mergeDebugResources',  
+task ':app:packageDebugResources', task ':app:parseDebugLocalResources', task ':audio_session:parseDebugLocalResources', task
+':audio_session:generateDebugRFile', task ':audioplayers_android:parseDebugLocalResources', task ':audioplayers_android:generateDebugRFile', task 
+':device_info_plus:parseDebugLocalResources', task ':device_info_plus:generateDebugRFile', task ':file_picker:parseDebugLocalResources', task     
+':file_picker:generateDebugRFile', task ':flutter_blue_plus_android:parseDebugLocalResources', task
+':flutter_blue_plus_android:generateDebugRFile', task ':flutter_contacts:parseDebugLocalResources', task ':flutter_contacts:generateDebugRFile',  
+task ':flutter_local_notifications:parseDebugLocalResources', task ':flutter_local_notifications:generateDebugRFile', task
+':flutter_plugin_android_lifecycle:parseDebugLocalResources', task ':flutter_plugin_android_lifecycle:generateDebugRFile', task
+':path_provider_android:parseDebugLocalResources', task ':path_provider_android:generateDebugRFile', task
+':permission_handler_android:parseDebugLocalResources', task ':permission_handler_android:generateDebugRFile', task
+':app:dataBindingGenBaseClassesDebug', task ':app:generateDebugBuildConfig', task ':audio_session:writeDebugAarMetadata', task
+':audioplayers_android:writeDebugAarMetadata', task ':device_info_plus:writeDebugAarMetadata', task ':file_picker:writeDebugAarMetadata', task    
+':flutter_blue_plus_android:writeDebugAarMetadata', task ':flutter_contacts:writeDebugAarMetadata', task
+':flutter_local_notifications:writeDebugAarMetadata', task ':flutter_plugin_android_lifecycle:writeDebugAarMetadata', task
+':path_provider_android:writeDebugAarMetadata', task ':permission_handler_android:writeDebugAarMetadata', task ':app:checkDebugAarMetadata', task 
+':app:cleanMergeDebugAssets', task ':app:mergeDebugShaders', task ':app:compileDebugShaders', task ':app:generateDebugAssets', task
+':audio_session:mergeDebugShaders', task ':audio_session:compileDebugShaders', task ':audio_session:generateDebugAssets', task
+':audio_session:mergeDebugAssets', task ':audioplayers_android:mergeDebugShaders', task ':audioplayers_android:compileDebugShaders', task
+':audioplayers_android:generateDebugAssets', task ':audioplayers_android:mergeDebugAssets', task ':device_info_plus:mergeDebugShaders', task      
+':device_info_plus:compileDebugShaders', task ':device_info_plus:generateDebugAssets', task ':device_info_plus:mergeDebugAssets', task
+':file_picker:mergeDebugShaders', task ':file_picker:compileDebugShaders', task ':file_picker:generateDebugAssets', task
+':file_picker:mergeDebugAssets', task ':flutter_blue_plus_android:mergeDebugShaders', task ':flutter_blue_plus_android:compileDebugShaders', task 
+':flutter_blue_plus_android:generateDebugAssets', task ':flutter_blue_plus_android:mergeDebugAssets', task ':flutter_contacts:mergeDebugShaders', 
+task ':flutter_contacts:compileDebugShaders', task ':flutter_contacts:generateDebugAssets', task ':flutter_contacts:mergeDebugAssets', task       
+':flutter_local_notifications:mergeDebugShaders', task ':flutter_local_notifications:compileDebugShaders', task
+':flutter_local_notifications:generateDebugAssets', task ':flutter_local_notifications:mergeDebugAssets', task
+':flutter_plugin_android_lifecycle:mergeDebugShaders', task ':flutter_plugin_android_lifecycle:compileDebugShaders', task
+':flutter_plugin_android_lifecycle:generateDebugAssets', task ':flutter_plugin_android_lifecycle:mergeDebugAssets', task
+':path_provider_android:mergeDebugShaders', task ':path_provider_android:compileDebugShaders', task ':path_provider_android:generateDebugAssets', 
+task ':path_provider_android:mergeDebugAssets', task ':permission_handler_android:mergeDebugShaders', task
+':permission_handler_android:compileDebugShaders', task ':permission_handler_android:generateDebugAssets', task
+':permission_handler_android:mergeDebugAssets', task ':app:mergeDebugAssets', task ':app:copyFlutterAssetsDebug', task
+':app:mapDebugSourceSetPaths', task ':app:createDebugCompatibleScreenManifests', task ':app:extractDeepLinksDebug', task
+':audio_session:extractDeepLinksDebug', task ':audio_session:processDebugManifest', task ':audioplayers_android:extractDeepLinksDebug', task      
+':audioplayers_android:processDebugManifest', task ':device_info_plus:extractDeepLinksDebug', task ':device_info_plus:processDebugManifest', task 
+':file_picker:extractDeepLinksDebug', task ':file_picker:processDebugManifest', task ':flutter_blue_plus_android:extractDeepLinksDebug', task     
+':flutter_blue_plus_android:processDebugManifest', task ':flutter_contacts:extractDeepLinksDebug', task ':flutter_contacts:processDebugManifest', 
+task ':flutter_local_notifications:extractDeepLinksDebug', task ':flutter_local_notifications:processDebugManifest', task
+':flutter_plugin_android_lifecycle:extractDeepLinksDebug', task ':flutter_plugin_android_lifecycle:processDebugManifest', task
+':path_provider_android:extractDeepLinksDebug', task ':path_provider_android:processDebugManifest', task
+':permission_handler_android:extractDeepLinksDebug', task ':permission_handler_android:processDebugManifest', task
+':app:processDebugMainManifest', task ':app:outputDebugAppLinkSettings', task ':app:processDebugManifest', task
+':app:processDebugManifestForPackage', task ':audio_session:compileDebugLibraryResources', task
+':audioplayers_android:compileDebugLibraryResources', task ':device_info_plus:compileDebugLibraryResources', task
+':file_picker:compileDebugLibraryResources', task ':flutter_blue_plus_android:compileDebugLibraryResources', task
+':flutter_contacts:compileDebugLibraryResources', task ':flutter_local_notifications:compileDebugLibraryResources', task
+':flutter_plugin_android_lifecycle:compileDebugLibraryResources', task ':path_provider_android:compileDebugLibraryResources', task
+':permission_handler_android:compileDebugLibraryResources', task ':app:processDebugResources', task ':audio_session:javaPreCompileDebug', task    
+':audio_session:compileDebugJavaWithJavac', task ':audio_session:bundleLibCompileToJarDebug', task
+':audioplayers_android:checkKotlinGradlePluginConfigurationErrors', task ':audioplayers_android:compileDebugKotlin', task
+':audioplayers_android:javaPreCompileDebug', task ':audioplayers_android:compileDebugJavaWithJavac', task
+':audioplayers_android:bundleLibCompileToJarDebug', task ':device_info_plus:checkKotlinGradlePluginConfigurationErrors', task
+':device_info_plus:compileDebugKotlin', task ':device_info_plus:javaPreCompileDebug', task ':device_info_plus:compileDebugJavaWithJavac', task    
+':device_info_plus:bundleLibCompileToJarDebug', task ':file_picker:javaPreCompileDebug', task
+':flutter_plugin_android_lifecycle:javaPreCompileDebug', task ':flutter_plugin_android_lifecycle:compileDebugJavaWithJavac', task
+':flutter_plugin_android_lifecycle:bundleLibCompileToJarDebug', task ':file_picker:compileDebugJavaWithJavac', task
+':file_picker:bundleLibCompileToJarDebug', task ':flutter_blue_plus_android:javaPreCompileDebug', task
+':flutter_blue_plus_android:compileDebugJavaWithJavac', task ':flutter_blue_plus_android:bundleLibCompileToJarDebug', task
+':flutter_contacts:checkKotlinGradlePluginConfigurationErrors', task ':flutter_contacts:compileDebugKotlin', task
+':flutter_contacts:javaPreCompileDebug', task ':flutter_contacts:compileDebugJavaWithJavac', task ':flutter_contacts:bundleLibCompileToJarDebug', 
+task ':flutter_local_notifications:javaPreCompileDebug', task ':flutter_local_notifications:compileDebugJavaWithJavac', task
+':flutter_local_notifications:bundleLibCompileToJarDebug', task ':path_provider_android:javaPreCompileDebug', task
+':path_provider_android:compileDebugJavaWithJavac', task ':path_provider_android:bundleLibCompileToJarDebug', task
+':permission_handler_android:javaPreCompileDebug', task ':permission_handler_android:compileDebugJavaWithJavac', task
+':permission_handler_android:bundleLibCompileToJarDebug', task ':app:compileDebugKotlin', task ':app:javaPreCompileDebug', task
+':app:compileDebugJavaWithJavac', task ':app:compressDebugAssets', task ':app:l8DexDesugarLibDebug', task
+':audio_session:bundleLibRuntimeToJarDebug', task ':audioplayers_android:bundleLibRuntimeToJarDebug', task
+':device_info_plus:bundleLibRuntimeToJarDebug', task ':file_picker:bundleLibRuntimeToJarDebug', task
+':flutter_blue_plus_android:bundleLibRuntimeToJarDebug', task ':flutter_contacts:bundleLibRuntimeToJarDebug', task
+':flutter_local_notifications:bundleLibRuntimeToJarDebug', task ':flutter_plugin_android_lifecycle:bundleLibRuntimeToJarDebug', task
+':path_provider_android:bundleLibRuntimeToJarDebug', task ':permission_handler_android:bundleLibRuntimeToJarDebug', task
+':app:desugarDebugFileDependencies', task ':app:dexBuilderDebug', task ':app:mergeDebugGlobalSynthetics', task ':app:processDebugJavaRes', task   
+':audio_session:processDebugJavaRes', task ':audioplayers_android:processDebugJavaRes', task ':device_info_plus:processDebugJavaRes', task        
+':file_picker:processDebugJavaRes', task ':flutter_blue_plus_android:processDebugJavaRes', task ':flutter_contacts:processDebugJavaRes', task     
+':flutter_local_notifications:processDebugJavaRes', task ':flutter_plugin_android_lifecycle:processDebugJavaRes', task
+':path_provider_android:processDebugJavaRes', task ':permission_handler_android:processDebugJavaRes', task ':app:mergeDebugJavaResource', task    
+':app:checkDebugDuplicateClasses', task ':app:mergeExtDexDebug', task ':audio_session:bundleLibRuntimeToDirDebug', task
+':audioplayers_android:bundleLibRuntimeToDirDebug', task ':device_info_plus:bundleLibRuntimeToDirDebug', task
+':file_picker:bundleLibRuntimeToDirDebug', task ':flutter_blue_plus_android:bundleLibRuntimeToDirDebug', task
+':flutter_contacts:bundleLibRuntimeToDirDebug', task ':flutter_local_notifications:bundleLibRuntimeToDirDebug', task
+':flutter_plugin_android_lifecycle:bundleLibRuntimeToDirDebug', task ':path_provider_android:bundleLibRuntimeToDirDebug', task
+':permission_handler_android:bundleLibRuntimeToDirDebug', task ':app:mergeLibDexDebug', task ':app:mergeProjectDexDebug', task
+':app:configureCMakeDebug[arm64-v8a]', task ':app:buildCMakeDebug[arm64-v8a]', task ':app:configureCMakeDebug[armeabi-v7a]', task
+':app:buildCMakeDebug[armeabi-v7a]', task ':app:configureCMakeDebug[x86_64]', task ':app:buildCMakeDebug[x86_64]', task
+':app:mergeDebugJniLibFolders', task ':audio_session:mergeDebugJniLibFolders', task ':audio_session:mergeDebugNativeLibs', task
+':audio_session:copyDebugJniLibsProjectOnly', task ':audioplayers_android:mergeDebugJniLibFolders', task
+':audioplayers_android:mergeDebugNativeLibs', task ':audioplayers_android:copyDebugJniLibsProjectOnly', task
+':device_info_plus:mergeDebugJniLibFolders', task ':device_info_plus:mergeDebugNativeLibs', task ':device_info_plus:copyDebugJniLibsProjectOnly', 
+task ':file_picker:mergeDebugJniLibFolders', task ':file_picker:mergeDebugNativeLibs', task ':file_picker:copyDebugJniLibsProjectOnly', task      
+':flutter_blue_plus_android:mergeDebugJniLibFolders', task ':flutter_blue_plus_android:mergeDebugNativeLibs', task
+':flutter_blue_plus_android:copyDebugJniLibsProjectOnly', task ':flutter_contacts:mergeDebugJniLibFolders', task
+':flutter_contacts:mergeDebugNativeLibs', task ':flutter_contacts:copyDebugJniLibsProjectOnly', task
+':flutter_local_notifications:mergeDebugJniLibFolders', task ':flutter_local_notifications:mergeDebugNativeLibs', task
+':flutter_local_notifications:copyDebugJniLibsProjectOnly', task ':flutter_plugin_android_lifecycle:mergeDebugJniLibFolders', task
+':flutter_plugin_android_lifecycle:mergeDebugNativeLibs', task ':flutter_plugin_android_lifecycle:copyDebugJniLibsProjectOnly', task
+':path_provider_android:mergeDebugJniLibFolders', task ':path_provider_android:mergeDebugNativeLibs', task
+':path_provider_android:copyDebugJniLibsProjectOnly', task ':permission_handler_android:mergeDebugJniLibFolders', task
+':permission_handler_android:mergeDebugNativeLibs', task ':permission_handler_android:copyDebugJniLibsProjectOnly', task
+':app:mergeDebugNativeLibs', task ':app:stripDebugDebugSymbols', task ':app:validateSigningDebug', task ':app:writeDebugAppMetadata', task        
+':app:writeDebugSigningConfigVersions', task ':app:packageDebug', task ':app:createDebugApkListingFileRedirect', task ':app:assembleDebug', task  
+':audio_session:stripDebugDebugSymbols', task ':audio_session:copyDebugJniLibsProjectAndLocalJars', task ':audio_session:extractDebugAnnotations',task ':audio_session:extractDeepLinksForAarDebug', task ':audio_session:mergeDebugGeneratedProguardFiles', task
+':audio_session:mergeDebugConsumerProguardFiles', task ':audio_session:prepareDebugArtProfile', task ':audio_session:prepareLintJarForPublish',   
+task ':audio_session:mergeDebugJavaResource', task ':audio_session:syncDebugLibJars', task ':audio_session:bundleDebugAar', task
+':audio_session:assembleDebug', task ':audioplayers_android:stripDebugDebugSymbols', task
+':audioplayers_android:copyDebugJniLibsProjectAndLocalJars', task ':audioplayers_android:extractDebugAnnotations', task
+':audioplayers_android:extractDeepLinksForAarDebug', task ':audioplayers_android:mergeDebugGeneratedProguardFiles', task
+':audioplayers_android:mergeDebugConsumerProguardFiles', task ':audioplayers_android:prepareDebugArtProfile', task
+':audioplayers_android:prepareLintJarForPublish', task ':audioplayers_android:mergeDebugJavaResource', task
+':audioplayers_android:syncDebugLibJars', task ':audioplayers_android:bundleDebugAar', task ':audioplayers_android:assembleDebug', task
+':device_info_plus:stripDebugDebugSymbols', task ':device_info_plus:copyDebugJniLibsProjectAndLocalJars', task
+':device_info_plus:extractDebugAnnotations', task ':device_info_plus:extractDeepLinksForAarDebug', task
+':device_info_plus:mergeDebugGeneratedProguardFiles', task ':device_info_plus:mergeDebugConsumerProguardFiles', task
+':device_info_plus:prepareDebugArtProfile', task ':device_info_plus:prepareLintJarForPublish', task ':device_info_plus:mergeDebugJavaResource',   
+task ':device_info_plus:syncDebugLibJars', task ':device_info_plus:bundleDebugAar', task ':device_info_plus:assembleDebug', task
+':file_picker:stripDebugDebugSymbols', task ':file_picker:copyDebugJniLibsProjectAndLocalJars', task ':file_picker:extractDebugAnnotations', task 
+':file_picker:extractDeepLinksForAarDebug', task ':file_picker:mergeDebugGeneratedProguardFiles', task
+':file_picker:mergeDebugConsumerProguardFiles', task ':file_picker:prepareDebugArtProfile', task ':file_picker:prepareLintJarForPublish', task    
+':file_picker:mergeDebugJavaResource', task ':file_picker:syncDebugLibJars', task ':file_picker:bundleDebugAar', task
+':file_picker:assembleDebug', task ':flutter_blue_plus_android:stripDebugDebugSymbols', task
+':flutter_blue_plus_android:copyDebugJniLibsProjectAndLocalJars', task ':flutter_blue_plus_android:extractDebugAnnotations', task
+':flutter_blue_plus_android:extractDeepLinksForAarDebug', task ':flutter_blue_plus_android:mergeDebugGeneratedProguardFiles', task
+':flutter_blue_plus_android:mergeDebugConsumerProguardFiles', task ':flutter_blue_plus_android:prepareDebugArtProfile', task
+':flutter_blue_plus_android:prepareLintJarForPublish', task ':flutter_blue_plus_android:mergeDebugJavaResource', task
+':flutter_blue_plus_android:syncDebugLibJars', task ':flutter_blue_plus_android:bundleDebugAar', task ':flutter_blue_plus_android:assembleDebug', 
+task ':flutter_contacts:stripDebugDebugSymbols', task ':flutter_contacts:copyDebugJniLibsProjectAndLocalJars', task
+':flutter_contacts:extractDebugAnnotations', task ':flutter_contacts:extractDeepLinksForAarDebug', task
+':flutter_contacts:mergeDebugGeneratedProguardFiles', task ':flutter_contacts:mergeDebugConsumerProguardFiles', task
+':flutter_contacts:prepareDebugArtProfile', task ':flutter_contacts:prepareLintJarForPublish', task ':flutter_contacts:mergeDebugJavaResource',   
+task ':flutter_contacts:syncDebugLibJars', task ':flutter_contacts:bundleDebugAar', task ':flutter_contacts:assembleDebug', task
+':flutter_local_notifications:stripDebugDebugSymbols', task ':flutter_local_notifications:copyDebugJniLibsProjectAndLocalJars', task
+':flutter_local_notifications:extractDebugAnnotations', task ':flutter_local_notifications:extractDeepLinksForAarDebug', task
+':flutter_local_notifications:mergeDebugGeneratedProguardFiles', task ':flutter_local_notifications:mergeDebugConsumerProguardFiles', task        
+':flutter_local_notifications:prepareDebugArtProfile', task ':flutter_local_notifications:prepareLintJarForPublish', task
+':flutter_local_notifications:mergeDebugJavaResource', task ':flutter_local_notifications:syncDebugLibJars', task
+':flutter_local_notifications:bundleDebugAar', task ':flutter_local_notifications:assembleDebug', task
+':flutter_plugin_android_lifecycle:stripDebugDebugSymbols', task ':flutter_plugin_android_lifecycle:copyDebugJniLibsProjectAndLocalJars', task    
+':flutter_plugin_android_lifecycle:extractDebugAnnotations', task ':flutter_plugin_android_lifecycle:extractDeepLinksForAarDebug', task
+':flutter_plugin_android_lifecycle:mergeDebugGeneratedProguardFiles', task ':flutter_plugin_android_lifecycle:mergeDebugConsumerProguardFiles',   
+task ':flutter_plugin_android_lifecycle:prepareDebugArtProfile', task ':flutter_plugin_android_lifecycle:prepareLintJarForPublish', task
+':flutter_plugin_android_lifecycle:mergeDebugJavaResource', task ':flutter_plugin_android_lifecycle:syncDebugLibJars', task
+':flutter_plugin_android_lifecycle:bundleDebugAar', task ':flutter_plugin_android_lifecycle:assembleDebug', task
+':path_provider_android:stripDebugDebugSymbols', task ':path_provider_android:copyDebugJniLibsProjectAndLocalJars', task
+':path_provider_android:extractDebugAnnotations', task ':path_provider_android:extractDeepLinksForAarDebug', task
+':path_provider_android:mergeDebugGeneratedProguardFiles', task ':path_provider_android:mergeDebugConsumerProguardFiles', task
+':path_provider_android:prepareDebugArtProfile', task ':path_provider_android:prepareLintJarForPublish', task
+':path_provider_android:mergeDebugJavaResource', task ':path_provider_android:syncDebugLibJars', task ':path_provider_android:bundleDebugAar',    
+task ':path_provider_android:assembleDebug', task ':permission_handler_android:stripDebugDebugSymbols', task
+':permission_handler_android:copyDebugJniLibsProjectAndLocalJars', task ':permission_handler_android:extractDebugAnnotations', task
+':permission_handler_android:extractDeepLinksForAarDebug', task ':permission_handler_android:mergeDebugGeneratedProguardFiles', task
+':permission_handler_android:mergeDebugConsumerProguardFiles', task ':permission_handler_android:prepareDebugArtProfile', task
+':permission_handler_android:prepareLintJarForPublish', task ':permission_handler_android:mergeDebugJavaResource', task
+':permission_handler_android:syncDebugLibJars', task ':permission_handler_android:bundleDebugAar', task
+':permission_handler_android:assembleDebug']
+
+package com.example.app_flu_bluetooth_call_song
+
+import android.os.Build
+import android.os.OutcomeReceiver
+import android.telecom.Call
+import android.telecom.CallEndpoint
+import android.telecom.CallEndpointException
+import android.telecom.CallAudioState
+import android.telecom.InCallService
+import android.util.Log
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+
+class AppInCallService : InCallService() {
+
+    companion object {
+        private const val TAG = "AppInCallService"
+    }
+
+    private val trackedCalls = linkedSetOf<Call>()
+    private var availableEndpoints: List<CallEndpoint> = emptyList()
+    private var currentEndpointType: Int? = null
+
+    private val callCallback = object : Call.Callback() {
+        override fun onStateChanged(call: Call, state: Int) {
+            if (state == Call.STATE_DISCONNECTED || state == Call.STATE_DISCONNECTING) {
+                trackedCalls.remove(call)
+            }
+            pushCurrentState()
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        CallControlBridge.attachService(this)
+        pushCurrentState()
+    }
+
+    override fun onDestroy() {
+        trackedCalls.toList().forEach {
+            try {
+                it.unregisterCallback(callCallback)
+            } catch (_: Exception) {
+            }
+        }
+        trackedCalls.clear()
+        CallControlBridge.detachService(this)
+        super.onDestroy()
+    }
+
+    override fun onCallAdded(call: Call) {
+        super.onCallAdded(call)
+        trackedCalls.add(call)
+        try {
+            call.registerCallback(callCallback)
+        } catch (_: Exception) {
+        }
+        pushCurrentState()
+    }
+
+    override fun onCallRemoved(call: Call) {
+        try {
+            call.unregisterCallback(callCallback)
+        } catch (_: Exception) {
+        }
+        trackedCalls.remove(call)
+        pushCurrentState()
+        super.onCallRemoved(call)
+    }
+
+    override fun onCallAudioStateChanged(audioState: CallAudioState?) {
+        super.onCallAudioStateChanged(audioState)
+        currentEndpointType = when {
+            audioState == null -> null
+            audioState.route and CallAudioState.ROUTE_SPEAKER == CallAudioState.ROUTE_SPEAKER -> CallEndpoint.TYPE_SPEAKER
+            audioState.route and CallAudioState.ROUTE_BLUETOOTH == CallAudioState.ROUTE_BLUETOOTH -> CallEndpoint.TYPE_BLUETOOTH
+            audioState.route and CallAudioState.ROUTE_WIRED_HEADSET == CallAudioState.ROUTE_WIRED_HEADSET -> CallEndpoint.TYPE_WIRED_HEADSET
+            audioState.route and CallAudioState.ROUTE_EARPIECE == CallAudioState.ROUTE_EARPIECE -> CallEndpoint.TYPE_EARPIECE
+            audioState.route and CallAudioState.ROUTE_WIRED_OR_EARPIECE == CallAudioState.ROUTE_WIRED_OR_EARPIECE -> CallEndpoint.TYPE_EARPIECE
+            else -> currentEndpointType
+        }
+        pushCurrentState(audioState)
+    }
+
+    override fun onAvailableCallEndpointsChanged(endpoints: List<CallEndpoint>) {
+        super.onAvailableCallEndpointsChanged(endpoints)
+        availableEndpoints = endpoints
+    }
+
+    override fun onCallEndpointChanged(endpoint: CallEndpoint) {
+        super.onCallEndpointChanged(endpoint)
+        currentEndpointType = endpoint.endpointType
+        pushCurrentState()
+    }
+
+    fun setRoute(route: String): Boolean {
+        val wantedRoute = when (route.uppercase()) {
+            "BLUETOOTH" -> "BLUETOOTH"
+            "SPEAKER" -> "SPEAKER"
+            else -> "PHONE"
+        }
+
+        var changed = false
+        val routeValue = when (wantedRoute) {
+            "BLUETOOTH" -> CallAudioState.ROUTE_BLUETOOTH
+            "SPEAKER" -> CallAudioState.ROUTE_SPEAKER
+            else -> CallAudioState.ROUTE_WIRED_OR_EARPIECE
+        }
+
+        if (isRouteMatched(wantedRoute, callAudioState)) {
+            return true
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            changed = requestEndpointRouteChange(wantedRoute)
+            if (!changed) {
+                Log.w(TAG, "Endpoint route change failed for $wantedRoute, falling back to setAudioRoute")
+            }
+        }
+
+        val alreadyMatched = isRouteMatched(wantedRoute, callAudioState)
+        if (!alreadyMatched) {
+            val legacyChanged = try {
+                setAudioRoute(routeValue)
+                true
+            } catch (error: Exception) {
+                Log.e(TAG, "setAudioRoute failed for $wantedRoute: ${error.message}")
+                false
+            }
+            changed = changed || legacyChanged
+        }
+
+        if (changed) {
+            repeat(8) {
+                waitForRoutePropagation()
+                if (isRouteMatched(wantedRoute, callAudioState)) {
+                    return true
+                }
+            }
+            return false
+        }
+        return false
+    }
+
+    fun setMutedForCall(mute: Boolean): Boolean {
+        return try {
+            setMuted(mute)
+            pushCurrentState()
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    fun endActiveCall(): Boolean {
+        val call = getControllableCall() ?: return false
+        return try {
+            call.disconnect()
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun getControllableCall(): Call? {
+        return trackedCalls.firstOrNull {
+            it.state != Call.STATE_DISCONNECTED && it.state != Call.STATE_DISCONNECTING
+        }
+    }
+
+    private fun pushCurrentState(audioStateArg: CallAudioState? = callAudioState) {
+        val audioState = audioStateArg
+        val route = normalizeRoute(audioState)
+
+        CallControlBridge.updateAudioState(
+            newRoute = route,
+            isMuted = audioState?.isMuted == true,
+            isSpeakerOn = route == "SPEAKER",
+            hasActiveCall = getControllableCall() != null,
+        )
+    }
+
+    private fun isRouteMatched(targetRoute: String, audioState: CallAudioState?): Boolean {
+        val actual = normalizeRoute(audioState)
+        return actual == targetRoute
+    }
+
+    private fun normalizeRoute(audioState: CallAudioState?): String {
+        val routeFlags = audioState?.route ?: 0
+
+        if (routeFlags != 0) {
+            return when {
+                routeFlags and CallAudioState.ROUTE_SPEAKER == CallAudioState.ROUTE_SPEAKER -> "SPEAKER"
+                routeFlags and CallAudioState.ROUTE_BLUETOOTH == CallAudioState.ROUTE_BLUETOOTH -> "BLUETOOTH"
+                routeFlags and CallAudioState.ROUTE_WIRED_OR_EARPIECE == CallAudioState.ROUTE_WIRED_OR_EARPIECE -> "PHONE"
+                routeFlags and CallAudioState.ROUTE_EARPIECE == CallAudioState.ROUTE_EARPIECE -> "PHONE"
+                routeFlags and CallAudioState.ROUTE_WIRED_HEADSET == CallAudioState.ROUTE_WIRED_HEADSET -> "PHONE"
+                else -> "PHONE"
+            }
+        }
+
+        val endpointType = currentEndpointType
+        return when (endpointType) {
+            CallEndpoint.TYPE_BLUETOOTH -> "BLUETOOTH"
+            CallEndpoint.TYPE_SPEAKER -> "SPEAKER"
+            CallEndpoint.TYPE_EARPIECE,
+            CallEndpoint.TYPE_WIRED_HEADSET,
+            CallEndpoint.TYPE_STREAMING,
+            null,
+            -> "PHONE"
+            else -> "PHONE"
+        }
+    }
+
+    private fun waitForRoutePropagation() {
+        try {
+            Thread.sleep(150)
+        } catch (_: InterruptedException) {
+            Thread.currentThread().interrupt()
+        }
+    }
+
+    private fun requestEndpointRouteChange(targetRoute: String): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return false
+
+        val targetType = when (targetRoute) {
+            "BLUETOOTH" -> CallEndpoint.TYPE_BLUETOOTH
+            "SPEAKER" -> CallEndpoint.TYPE_SPEAKER
+            else -> CallEndpoint.TYPE_EARPIECE
+        }
+
+        val endpoints = availableEndpoints
+        val targetEndpoint = when (targetType) {
+            CallEndpoint.TYPE_EARPIECE -> {
+                endpoints.firstOrNull { it.endpointType == CallEndpoint.TYPE_EARPIECE }
+                    ?: endpoints.firstOrNull { it.endpointType == CallEndpoint.TYPE_WIRED_HEADSET }
+            }
+            else -> endpoints.firstOrNull { it.endpointType == targetType }
+        } ?: return false
+
+        val done = CountDownLatch(1)
+        var success = false
+        requestCallEndpointChange(
+            targetEndpoint,
+            mainExecutor,
+            object : OutcomeReceiver<Void, CallEndpointException> {
+                override fun onResult(result: Void?) {
+                    currentEndpointType = targetEndpoint.endpointType
+                    success = true
+                    done.countDown()
+                }
+
+                override fun onError(error: CallEndpointException) {
+                    success = false
+                    done.countDown()
+                }
+            },
+        )
+
+        done.await(700, TimeUnit.MILLISECONDS)
+        return success
+    }
+}
+
+
+
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothProfile
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.media.MediaPlayer
+import android.net.Uri
+import android.provider.Settings
+import android.provider.ContactsContract
+import android.app.role.RoleManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.os.PowerManager
+import android.telephony.TelephonyManager
+// ...existing code...
+
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +123 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[ +353 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +15 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +762 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[ +652 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +170 ms] D/AUDIO_ROUTE( 6854): 2 
+[   +1 ms] D/BT_STATUS( 6854): false 
+[   +1 ms] D/AUDIO_ROUTE( 6854): source=enforce-route-phone-current route=PHONE preferred=PHONE enforce=true
+[   +1 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+1993 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[   +9 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[ +155 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +481 ms] D/BluetoothAdapter( 6854): getBondedDevices() - package : com.example.app_flu_bluetooth_call_song, state : 12 
+[  +19 ms] D/BluetoothAdapter( 6854): getBondedDevices() - package : com.example.app_flu_bluetooth_call_song, state : 12 
+[+1715 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +18 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+1175 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +626 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +21 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +634 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+1369 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[        ] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21
+[        ] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[   +9 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true 
+[ +910 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +19 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +571 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +290 ms] Updating files. 
+[  +36 ms] Pending asset builds completed. Writing dirty entries. 
+[   +3 ms] DevFS: Sync finished
+[  +16 ms] Syncing files to device SM E146B... (completed in 47.6s) 
+[   +1 ms] Synced 0.0MB.
+[   +3 ms] <- accept 
+[  +32 ms] Connected to _flutterView/0xb4000072083da820. 
+[  +43 ms] Flutter run key commands. 
+[  +65 ms] r Hot reload.  
+[   +1 ms] R Hot restart. 
+[   +1 ms] h List all available interactive commands.
+[   +1 ms] d Detach (terminate "flutter run" but leave application running).
+[   +1 ms] c Clear the screen
+[        ] q Quit (terminate the application on the device).
+[   +2 ms] A Dart VM Service on SM E146B is available at: http://127.0.0.1:59423/zZH3Ov0rgOU=/
+[  +43 ms] The Flutter DevTools debugger and profiler on SM E146B is available at: 
+           http://127.0.0.1:59423/zZH3Ov0rgOU=/devtools/?uri=ws://127.0.0.1:59423/zZH3Ov0rgOU=/ws
+[ +661 ms] I/Choreographer( 6854): Skipped 726 frames!  The application may be doing too much work on its main thread. 
+[+1416 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +19 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+1765 ms] D/AUDIO_ROUTE( 6854): 2 
+[   +9 ms] D/BT_STATUS( 6854): false 
+[   +5 ms] D/AUDIO_ROUTE( 6854): source=enforce-route-phone-current route=PHONE preferred=PHONE enforce=true
+[   +8 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[   +5 ms] D/MEDIA_KEEPALIVE( 6854): split-tick inCall=true route=PHONE mediaNudged=true
+[ +703 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +785 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +19 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+1826 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +835 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +752 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +48 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[  +46 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +8 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true 
+[+1619 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+3110 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +15 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[   +5 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[ +197 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +13 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[  +78 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +15 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+3183 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+1577 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +24 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[   +1 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[ +785 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +348 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[  +14 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +845 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +17 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +263 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +43 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[  +53 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +602 ms] D/FilePickerDelegate( 6854): Selected type audio/* 
+[ +322 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +715 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[   +1 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[ +401 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +16 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[  +17 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +288 ms] V/MediaPlayer-JNI( 6854): reset 
+[   +2 ms] V/MediaPlayerNative( 6854): reset 
+[  +36 ms] V/MediaPlayer( 6854): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false 
+[   +9 ms] V/MediaPlayer( 6854): cleanDrmObj: mDrmObj=null mDrmSessionId=null 
+[   +5 ms] V/MediaPlayer-JNI( 6854): reset
+[   +9 ms] V/MediaPlayerNative( 6854): reset 
+[   +7 ms] V/MediaPlayer( 6854): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false        
+[   +8 ms] V/MediaPlayer( 6854): cleanDrmObj: mDrmObj=null mDrmSessionId=null 
+[   +5 ms] V/MediaPlayer-JNI( 6854): setDataSourceFD: fd 176
+[  +10 ms] V/MediaPlayerNative( 6854): setDataSource(176, 0, 576460752303423487) 
+[   +6 ms] V/MediaPlayer-JNI( 6854): setVolume: left 1.000000  right 1.000000
+[  +19 ms] V/MediaPlayerNative( 6854): MediaPlayer::setVolume(1.000000, 1.000000) 
+[        ] V/MediaPlayer-JNI( 6854): setLooping: 0
+[  +12 ms] V/MediaPlayerNative( 6854): MediaPlayer::setLooping
+[   +9 ms] V/MediaPlayerNative( 6854): setVideoSurfaceTexture
+[   +2 ms] V/MediaPlayerNative( 6854): prepareAsync
+[   +2 ms] V/MediaPlayerNative( 6854): invoke 80
+[   +8 ms] V/MediaPlayerNative( 6854): message received msg=200, ext1=10973, ext2=0 
+[   +5 ms] W/MediaPlayerNative( 6854): info/warning (10973, 0)
+[   +8 ms] V/MediaPlayerNative( 6854): message received msg=1, ext1=0, ext2=0
+[   +8 ms] V/MediaPlayerNative( 6854): MediaPlayer::notify() prepared
+[ +327 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +13 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +12 ms] D/AUDIO_ROUTE( 6854): 2 
+[   +5 ms] D/BT_STATUS( 6854): false 
+[   +6 ms] D/AUDIO_ROUTE( 6854): source=enforce-route-phone-current route=PHONE preferred=PHONE enforce=true
+[  +10 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[  +19 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[  +15 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +94 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +341 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +220 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +80 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +224 ms] D/BluetoothAdapter( 6854): getBondedDevices() - package : com.example.app_flu_bluetooth_call_song, state : 12 
+[   +5 ms] D/BluetoothAdapter( 6854): getBondedDevices() - package : com.example.app_flu_bluetooth_call_song, state : 12 
+[  +57 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +55 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +142 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +147 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +272 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +40 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +17 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +13 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[   +1 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +123 ms] I/tooth_call_song( 6854): Background concurrent mark compact GC freed 8067KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 6518KB/12MB, 
+paused 416us,7.404ms total 67.688ms
+[   +7 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +83 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[  +57 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[  +67 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +138 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +63 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +172 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +19 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +137 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +10 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +4 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[  +12 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[  +19 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +106 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[   +3 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[   +6 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +17 ms] I/VRI[MainActivity]@3254941( 6854): call setFrameRateCategory for touch hint category=no preference, reason=boost timeout, 
+vri=VRI[MainActivity]@3254941
+[  +68 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +17 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +391 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +705 ms] I/ImeFocusController( 6854): onPreWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true 
+[  +36 ms] I/ImeFocusController( 6854): onPostWindowFocus: skipped hasWindowFocus=false mHasImeFocus=true 
+[ +171 ms] D/InputTransport( 6854): Input channel destroyed: 'ClientS', fd=182 
+[  +75 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +149 ms] I/VRI[MainActivity]@3254941( 6854): handleAppVisibility mAppVisible = true visible = false 
+[   +1 ms] D/VRI[MainActivity]@3254941( 6854): visibilityChanged oldVisibility=true newVisibility=false 
+[   +1 ms] I/VRI[MainActivity]@3254941( 6854): stopped(true) old = false
+[   +1 ms] D/VRI[MainActivity]@3254941( 6854): WindowStopped on
+com.example.app_flu_bluetooth_call_song/com.example.app_flu_bluetooth_call_song.MainActivity set to true
+[   +5 ms] D/HWUI    ( 6854): CacheManager::trimMemory(20)
+[   +9 ms] D/SurfaceView( 6854): 77310425 windowPositionLost, frameNr = 0 
+[   +4 ms] I/SurfaceView@2f900c( 6854): aOrMT: VRI[MainActivity]@3254941 t = android.view.SurfaceControl$Transaction@add9f9e fN = 0
+android.view.SurfaceView.-$$Nest$mapplyOrMergeTransaction:0 android.view.SurfaceView$SurfaceViewPositionUpdateListener.positionLost:1870
+android.graphics.RenderNode$CompositePositionUpdateListener.positionLost:414 
+[  +23 ms] I/VRI[MainActivity]@3254941( 6854): mWNT: t=0xb4000071ca3a8680 mBlastBufferQueue=0xb400007177526c00 fn= 0 HdrRenderState 
+mRenderHdrSdrRatio=1.0 caller= android.view.SurfaceView.applyOrMergeTransaction:1723 android.view.SurfaceView.-$$Nest$mapplyOrMergeTransaction:0     
+android.view.SurfaceView$SurfaceViewPositionUpdateListener.positionLost:1870 
+[  +23 ms] I/SurfaceView@2f900c( 6854): windowStopped(true) false io.flutter.embedding.android.FlutterSurfaceView{2f900c V.E...... ........ 
+0,0-1080,2273} of VRI[MainActivity]@3254941
+[  +11 ms] I/SurfaceView( 6854): 3117068 Changes: creating=false format=false size=false visible=true alpha=false hint=false visible=true left=false 
+top=false z=false attached=true lifecycleStrategy=false
+[  +31 ms] I/SurfaceView( 6854): 3117068 Cur surface: Surface(name=null mNativeObject=-5476376660441624576)/@0x98baf91 
+[   +4 ms] I/SurfaceView( 6854): 3117068 surfaceDestroyed 
+[   +5 ms] I/SurfaceView@2f900c( 6854): surfaceDestroyed callback.size 1 #1 io.flutter.embedding.android.FlutterSurfaceView{2f900c V.E...... ........0,0-1080,2273}
+[  +13 ms] I/SurfaceView@2f900c( 6854): updateSurface: mVisible = false mSurface.isValid() = true 
+[   +5 ms] I/SurfaceView@2f900c( 6854): releaseSurfaces: viewRoot = VRI[MainActivity]@3254941
+[   +7 ms] V/SurfaceView( 6854): Layout: x=0 y=0 w=1080 h=2273, frame=Rect(0, 0 - 1080, 2273) 
+[   +5 ms] D/SurfaceView@2f900c( 6854): updateSurface: surface is not valid
+[   +7 ms] I/SurfaceView@2f900c( 6854): releaseSurfaces: viewRoot = VRI[MainActivity]@3254941 
+[  +13 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +29 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[  +12 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +28 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +7 ms] V/MediaPlayerNative( 6854): invoke 76
+[  +12 ms] V/MediaPlayerNative( 6854): getDuration_l 
+[   +7 ms] V/MediaPlayer-JNI( 6854): getDuration: 30096 (msec) 
+[  +14 ms] V/MediaPlayer-JNI( 6854): getPlaybackSettings: 1.000000 1.000000 2 0
+[   +5 ms] V/MediaPlayer-JNI( 6854): setPlaybackParams: 1:1.000000 1:1.000000 1:2 1:0 
+[   +2 ms] V/MediaPlayerNative( 6854): setPlaybackSettings: 1.000000 1.000000 2 0
+[  +42 ms] V/MediaPlayerNative( 6854): message received msg=6, ext1=0, ext2=0 
+[   +7 ms] V/MediaPlayerNative( 6854): Received media started message 
+[ +116 ms] V/MediaPlayerNative( 6854): message received msg=211, ext1=0, ext2=0 
+[ +168 ms] V/MediaPlayerNative( 6854): message received msg=211, ext1=0, ext2=0 
+[ +311 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +29 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +107 ms] D/AUDIO_ROUTE( 6854): 2 
+[   +1 ms] D/BT_STATUS( 6854): false 
+[   +8 ms] D/AUDIO_ROUTE( 6854): source=enforce-route-phone-current route=PHONE preferred=PHONE enforce=true 
+[   +1 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21
+[        ] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +439 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[  +67 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +718 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +77 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[  +21 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +315 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +26 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[   +9 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true 
+[  +57 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[  +13 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +25 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[  +82 ms] I/VRI[MainActivity]@3254941( 6854): handleAppVisibility mAppVisible = false visible = true 
+[  +22 ms] I/VRI[MainActivity]@3254941( 6854): stopped(false) old = true 
+[   +7 ms] D/VRI[MainActivity]@3254941( 6854): WindowStopped on
+com.example.app_flu_bluetooth_call_song/com.example.app_flu_bluetooth_call_song.MainActivity set to false
+[  +25 ms] D/SurfaceView@2f900c( 6854): updateSurface: surface is not valid 
+[   +7 ms] I/SurfaceView@2f900c( 6854): releaseSurfaces: viewRoot = VRI[MainActivity]@3254941
+[  +15 ms] I/FilePickerUtils( 6854): Caching from URI: 
+content://com.android.externalstorage.documents/document/primary%3AMusic%2Fso%2Frajiniganth%2FBaba-128kbps-MassTamilan.com%2FEkam-Eva-Adhvitheyam.mp3[  +30 ms] I/VRI[MainActivity]@3254941( 6854): handleResized, frames=ClientWindowFrames{frame=[0,0][1080,2408] display=[0,0][1080,2408] 
+parentFrame=[0,0][0,0]} displayId=0 dragResizing=false compatScale=1.0 frameChanged=false attachedFrameChanged=false configChanged=false
+displayChanged=false compatScaleChanged=false dragResizingChanged=false
+[  +21 ms] I/VRI[MainActivity]@3254941( 6854): handleResized mSyncSeqId = 0 
+[  +12 ms] D/VRI[MainActivity]@3254941( 6854): reportNextDraw android.view.ViewRootImpl.handleResized:2864 
+android.view.ViewRootImpl.-$$Nest$mhandleResized:0 android.view.ViewRootImpl$W.resized:13691
+android.app.servertransaction.WindowStateResizeItem.execute:64 android.app.servertransaction.WindowStateTransactionItem.execute:59 
+[  +31 ms] I/InsetsSourceConsumer( 6854): applyRequestedVisibilityToControl: visible=true, type=statusBars, 
+host=com.example.app_flu_bluetooth_call_song/com.example.app_flu_bluetooth_call_song.MainActivity
+[  +39 ms] I/InsetsSourceConsumer( 6854): applyRequestedVisibilityToControl: visible=true, type=navigationBars, 
+host=com.example.app_flu_bluetooth_call_song/com.example.app_flu_bluetooth_call_song.MainActivity
+[  +20 ms] D/FilePickerUtils( 6854): File loaded and cached 
+at:/data/user/0/com.example.app_flu_bluetooth_call_song/cache/file_picker/1773356980541/Ekam-Eva-Adhvitheyam.mp3
+[  +19 ms] D/FilePickerDelegate( 6854): File path:[com.mr.flutter.plugin.filepicker.FileInfo@b420a77] 
+[ +315 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +26 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[  +24 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +258 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+1058 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +15 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +592 ms] W/System  ( 6854): A resource failed to call close.  
+[   +1 ms] W/System  ( 6854): A resource failed to call close.  
+[ +135 ms] I/flutter ( 6854): [MethodChannelFilePicker] Platform exception: PlatformException(already_active, File picker is already active, null, 
+null)
+[ +772 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +18 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+1224 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +837 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +24 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +470 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[  +13 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +17 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +24 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +3 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[+1327 ms] I/tooth_call_song( 6854): Background concurrent mark compact GC freed 5187KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 7087KB/13MB, 
+paused 776us,3.031ms total 123.619ms
+[ +308 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +53 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+2081 ms] I/tooth_call_song( 6854): Background concurrent mark compact GC freed 5944KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 8380KB/16MB, 
+paused 236us,5.815ms total 82.113ms
+[ +838 ms] I/Choreographer( 6854): Skipped 816 frames!  The application may be doing too much work on its main thread. 
+[  +38 ms] I/SurfaceView@2f900c( 6854): onWindowVisibilityChanged(0) false io.flutter.embedding.android.FlutterSurfaceView{2f900c V.E...... ......ID 
+0,0-1080,2273} of VRI[MainActivity]@3254941
+[   +3 ms] D/SurfaceView@2f900c( 6854): updateSurface: surface is not valid
+[  +17 ms] I/SurfaceView@2f900c( 6854): releaseSurfaces: viewRoot = VRI[MainActivity]@3254941 
+[ +155 ms] I/BLASTBufferQueue_Java( 6854): new BLASTBufferQueue, mName= VRI[MainActivity]@3254941 mNativeObject= 0xb400007177830e00 sc.mNativeObject=0xb4000071ca26d700 caller= android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361
+android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542    
+android.view.Choreographer$CallbackRecord.run:1751 android.view.Choreographer$CallbackRecord.run:1760 android.view.Choreographer.doCallbacks:1216    
+android.view.Choreographer.doFrame:1142 android.view.Choreographer$FrameDisplayEventReceiver.run:1707 
+[  +36 ms] I/BLASTBufferQueue_Java( 6854): update, w= 1080 h= 2408 mName = VRI[MainActivity]@3254941 mNativeObject= 0xb400007177830e00 
+sc.mNativeObject= 0xb4000071ca26d700 format= -3 caller= android.graphics.BLASTBufferQueue.<init>:88
+android.view.ViewRootImpl.updateBlastSurfaceIfNeeded:3397 android.view.ViewRootImpl.relayoutWindow:11361
+android.view.ViewRootImpl.performTraversals:4544 android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542    
+[  +32 ms] I/VRI[MainActivity]@3254941( 6854): Relayout returned: old=(0,0,1080,2408) new=(0,0,1080,2408) relayoutAsync=false req=(1080,2408)0 dur=6 
+res=0x1 s={true 0xb4000070b8962800} ch=true seqId=0
+[  +17 ms] D/VRI[MainActivity]@3254941( 6854): mThreadedRenderer.initialize() mSurface={isValid=true 0xb4000070b8962800} hwInitialized=false 
+[   +4 ms] I/SurfaceView@2f900c( 6854): windowStopped(false) true io.flutter.embedding.android.FlutterSurfaceView{2f900c V.E...... ......ID
+0,0-1080,2273} of VRI[MainActivity]@3254941
+[  +16 ms] I/SurfaceView( 6854): 3117068 Changes: creating=true format=false size=false visible=true alpha=false hint=false visible=true left=false 
+top=false z=false attached=true lifecycleStrategy=false
+[  +16 ms] I/BLASTBufferQueue_Java( 6854): update, w= 1080 h= 2273 mName = null mNativeObject= 0xb400007177831100 sc.mNativeObject= 
+0xb4000071ca3f6040 format= 4 caller= android.view.SurfaceView.createBlastSurfaceControls:1642 android.view.SurfaceView.updateSurface:1318
+android.view.SurfaceView.setWindowStopped:474 android.view.SurfaceView.surfaceCreated:2172 android.view.ViewRootImpl.notifySurfaceCreated:3312       
+android.view.ViewRootImpl.performTraversals:5036 
+[  +26 ms] I/SurfaceView( 6854): 3117068 Cur surface: Surface(name=null mNativeObject=0)/@0x98baf91 
+[   +4 ms] I/SurfaceView@2f900c( 6854): pST: sr = Rect(0, 0 - 1080, 2273) sw = 1080 sh = 2273
+[   +8 ms] D/SurfaceView( 6854): 3117068 performSurfaceTransaction RenderWorker position = [0, 0, 1080, 2273] surfaceSize = 1080x2273 
+[   +7 ms] I/SurfaceView@2f900c( 6854): updateSurface: mVisible = true mSurface.isValid() = true
+[   +9 ms] I/SurfaceView@2f900c( 6854): updateSurface: mSurfaceCreated = false surfaceChanged = true visibleChanged = true 
+[   +5 ms] I/SurfaceView( 6854): 3117068 visibleChanged -- surfaceCreated
+[  +19 ms] I/SurfaceView@2f900c( 6854): surfaceCreated 1 #1 io.flutter.embedding.android.FlutterSurfaceView{2f900c V.E...... ......ID 0,0-1080,2273} 
+[   +7 ms] E/gralloc4( 6854): ERROR: Format allocation info not found for format: 3b 
+[   +6 ms] E/gralloc4( 6854): ERROR: Format allocation info not found for format: 0
+[   +9 ms] E/gralloc4( 6854): Invalid base format! req_base_format = 0x0, req_format = 0x3b, type = 0x0 
+[  +17 ms] E/gralloc4( 6854): ERROR: Unrecognized and/or unsupported format 0x3b and usage 0xb00 
+[   +5 ms] E/Gralloc4( 6854): isSupported(1, 1, 59, 1, ...) failed with 5
+[   +7 ms] E/GraphicBufferAllocator( 6854): Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 5 
+[   +9 ms] E/AHardwareBuffer( 6854): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -5), handle=0x0 
+[   +4 ms] E/gralloc4( 6854): ERROR: Format allocation info not found for format: 3b
+[   +9 ms] E/gralloc4( 6854): ERROR: Format allocation info not found for format: 0 
+[   +8 ms] E/gralloc4( 6854): Invalid base format! req_base_format = 0x0, req_format = 0x3b, type = 0x0 
+[   +6 ms] E/gralloc4( 6854): ERROR: Unrecognized and/or unsupported format 0x3b and usage 0xb00
+[   +8 ms] E/Gralloc4( 6854): isSupported(1, 1, 59, 1, ...) failed with 5 
+[  +20 ms] E/GraphicBufferAllocator( 6854): Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 5 
+[   +8 ms] E/AHardwareBuffer( 6854): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -5), handle=0x0 
+[   +4 ms] I/SurfaceView( 6854): 3117068 surfaceChanged -- format=4 w=1080 h=2273
+[   +8 ms] I/SurfaceView@2f900c( 6854): surfaceChanged (1080,2273) 1 #1 io.flutter.embedding.android.FlutterSurfaceView{2f900c V.E...... ......ID 
+0,0-1080,2273}
+[  +16 ms] I/SurfaceView( 6854): 3117068 surfaceRedrawNeeded 
+[   +4 ms] V/SurfaceView( 6854): Layout: x=0 y=0 w=1080 h=2273, frame=Rect(0, 0 - 1080, 2273)
+[  +10 ms] D/VRI[MainActivity]@3254941( 6854): reportNextDraw android.view.ViewRootImpl.performTraversals:5193 
+android.view.ViewRootImpl.doTraversal:3708 android.view.ViewRootImpl$TraversalRunnable.run:12542 android.view.Choreographer$CallbackRecord.run:1751  
+android.view.Choreographer$CallbackRecord.run:1760 
+[  +20 ms] D/VRI[MainActivity]@3254941( 6854): Setup new sync=wmsSync-VRI[MainActivity]@3254941#7 
+[   +5 ms] I/VRI[MainActivity]@3254941( 6854): Creating new active sync group VRI[MainActivity]@3254941#8
+[  +10 ms] D/VRI[MainActivity]@3254941( 6854): registerCallbacksForSync syncBuffer=false 
+[   +4 ms] D/SurfaceView( 6854): 3117068 updateSurfacePosition RenderWorker, frameNr = 1, position = [0, 0, 1080, 2273] surfaceSize = 1080x2273      
+[  +10 ms] I/SurfaceView@2f900c( 6854): uSP: rtp = Rect(0, 0 - 1080, 2273) rtsw = 1080 rtsh = 2273 
+[  +12 ms] I/SurfaceView@2f900c( 6854): onSSPAndSRT: pl = 0 pt = 0 sx = 1.0 sy = 1.0 
+[   +9 ms] I/SurfaceView@2f900c( 6854): aOrMT: VRI[MainActivity]@3254941 t = android.view.SurfaceControl$Transaction@9c2d713 fN = 1 
+android.view.SurfaceView.-$$Nest$mapplyOrMergeTransaction:0 android.view.SurfaceView$SurfaceViewPositionUpdateListener.positionChanged:1792
+android.graphics.RenderNode$CompositePositionUpdateListener.positionChanged:398 
+[  +27 ms] I/VRI[MainActivity]@3254941( 6854): mWNT: t=0xb4000071ca25e880 mBlastBufferQueue=0xb400007177830e00 fn= 1 HdrRenderState 
+mRenderHdrSdrRatio=1.0 caller= android.view.SurfaceView.applyOrMergeTransaction:1723 android.view.SurfaceView.-$$Nest$mapplyOrMergeTransaction:0     
+android.view.SurfaceView$SurfaceViewPositionUpdateListener.positionChanged:1792 
+[  +29 ms] D/VRI[MainActivity]@3254941( 6854): Received frameDrawingCallback syncResult=0 frameNum=1. 
+[   +8 ms] I/VRI[MainActivity]@3254941( 6854): mWNT: t=0xb40000717751f000 mBlastBufferQueue=0xb400007177830e00 fn= 1 HdrRenderState 
+mRenderHdrSdrRatio=1.0 caller= android.view.ViewRootImpl$11.onFrameDraw:15016 android.view.ThreadedRenderer$1.onFrameDraw:761 <bottom of call stack> 
+[  +13 ms] I/VRI[MainActivity]@3254941( 6854): Setting up sync and frameCommitCallback 
+[+1169 ms] I/BLASTBufferQueue( 6854): [VRI[MainActivity]@3254941#4](f:0,a:0,s:0) onFrameAvailable the first frame is available 
+[  +10 ms] I/VRI[MainActivity]@3254941( 6854): Received frameCommittedCallback lastAttemptedDrawFrameNum=1 didProduceBuffer=true 
+[   +1 ms] E/FrameEvents( 6854): addRelease: Did not find frame.
+[   +2 ms] I/HWUI    ( 6854): Davey! duration=13660ms; Flags=1, FrameTimelineVsyncId=213556991, IntendedVsync=744285994321099, Vsync=744299549846107,InputEventId=360382690, HandleInputStart=744299559675510, AnimationStart=744299559677587, PerformTraversalsStart=744299559678395,
+DrawStart=744299628738741, FrameDeadline=744286010987766, FrameInterval=744299559098549, FrameStartTime=16612163, SyncQueued=744299629116433,        
+SyncStart=744299629274972, IssueDrawCommandsStart=744299631470626, SwapBuffers=744299651034049, FrameCompleted=744299654755087,
+DequeueBufferDuration=6892577, QueueBufferDuration=2074884, GpuCompleted=744299654755087, SwapBuffersCompleted=744299653254972, DisplayPresentTime=0,CommandSubmissionCompleted=744299651034049, 
+[  +52 ms] I/BLASTBufferQueue( 6854): 
+[SurfaceView[com.example.app_flu_bluetooth_call_song/com.example.app_flu_bluetooth_call_song.MainActivity]@0#5](f:0,a:0,s:0) onFrameAvailable the    
+first frame is available
+[  +34 ms] D/VRI[MainActivity]@3254941( 6854): reportDrawFinished seqId=0 
+[  +21 ms] I/SurfaceView( 6854): 3117068 finishedDrawing 
+[  +16 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +6 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[  +26 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +6 ms] D/AUDIO_ROUTE( 6854): 2
+[  +11 ms] D/BT_STATUS( 6854): false 
+[   +6 ms] D/AUDIO_ROUTE( 6854): source=enforce-route-phone-current route=PHONE preferred=PHONE enforce=true
+[  +12 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +19 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +12 ms] D/MEDIA_KEEPALIVE( 6854): split-tick inCall=true route=PHONE mediaNudged=true 
+[   +9 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +17 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[  +21 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +15 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +23 ms] D/BluetoothAdapter( 6854): getBondedDevices() - package : com.example.app_flu_bluetooth_call_song, state : 12 
+[  +17 ms] D/BluetoothAdapter( 6854): getBondedDevices() - package : com.example.app_flu_bluetooth_call_song, state : 12 
+[   +5 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +7 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[  +13 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +362 ms] D/VRI[MainActivity]@3254941( 6854): mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb4000070b8962800} 
+[  +30 ms] D/InputMethodManagerUtils( 6854): startInputInner - Id : 0 
+[   +8 ms] I/InputMethodManager( 6854): startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+[  +31 ms] I/VRI[MainActivity]@3254941( 6854): call setFrameRateCategory for touch hint category=high hint, reason=touch, 
+vri=VRI[MainActivity]@3254941
+[  +18 ms] D/InputTransport( 6854): Input channel constructed: 'ClientS', fd=179 
+[+4773 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +35 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +13 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +38 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true 
+[+2793 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+5943 ms] V/MediaPlayerNative( 6854): message received msg=2, ext1=0, ext2=0 
+[   +1 ms] V/MediaPlayerNative( 6854): playback complete 
+[   +4 ms] V/MediaPlayerNative( 6854): message received msg=211, ext1=0, ext2=0
+[ +447 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +927 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +4 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[+6430 ms] I/VRI[MainActivity]@3254941( 6854): handleResized, frames=ClientWindowFrames{frame=[0,0][1080,2408] display=[0,0][1080,2408] 
+parentFrame=[0,0][0,0]} displayId=0 dragResizing=false compatScale=1.0 frameChanged=false attachedFrameChanged=false configChanged=false
+displayChanged=false compatScaleChanged=false dragResizingChanged=false
+[   +4 ms] I/VRI[MainActivity]@3254941( 6854): handleResized mSyncSeqId = 0 
+[   +1 ms] D/VRI[MainActivity]@3254941( 6854): reportNextDraw android.view.ViewRootImpl.handleResized:2864
+android.view.ViewRootImpl.-$$Nest$mhandleResized:0 android.view.ViewRootImpl$W.resized:13691
+android.app.servertransaction.WindowStateResizeItem.execute:64 android.app.servertransaction.WindowStateTransactionItem.execute:59 
+[+3345 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +19 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+8922 ms] I/tooth_call_song( 6854): Background concurrent mark compact GC freed 11MB AllocSpace bytes, 0(0B) LOS objects, 49% free, 17MB/35MB, 
+paused 313us,3.316ms total 104.688ms
+[ +377 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +5 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[+6141 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+7024 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +13 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +11 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[  +28 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true 
+[+10615 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+3421 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +33 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +774 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +2 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +16 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +4 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[+5309 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +70 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+18892 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +82 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +1 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[   +1 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +13 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[  +15 ms] I/Choreographer( 6854): Skipped 5424 frames!  The application may be doing too much work on its main thread. 
+[  +23 ms] D/VRI[MainActivity]@3254941( 6854): Setup new sync=wmsSync-VRI[MainActivity]@3254941#9 
+[   +2 ms] I/VRI[MainActivity]@3254941( 6854): Creating new active sync group VRI[MainActivity]@3254941#10
+[   +1 ms] D/VRI[MainActivity]@3254941( 6854): registerCallbacksForSync syncBuffer=false
+[   +1 ms] D/VRI[MainActivity]@3254941( 6854): Received frameDrawingCallback syncResult=0 frameNum=2.
+[   +6 ms] I/VRI[MainActivity]@3254941( 6854): Setting up sync and frameCommitCallback 
+[   +5 ms] I/VRI[MainActivity]@3254941( 6854): Received frameCommittedCallback lastAttemptedDrawFrameNum=2 didProduceBuffer=true
+[  +11 ms] D/VRI[MainActivity]@3254941( 6854): reportDrawFinished seqId=0 
+[   +6 ms] I/HWUI    ( 6854): Davey! duration=90141ms; Flags=0, FrameTimelineVsyncId=213561061, IntendedVsync=744299849269438, Vsync=744389957009854,InputEventId=7448413, HandleInputStart=744389967622253, AnimationStart=744389967625215, PerformTraversalsStart=744389967626023,
+DrawStart=744389978183792, FrameDeadline=744299865936105, FrameInterval=744389967005023, FrameStartTime=16612784, SyncQueued=744389978291330,        
+SyncStart=744389978438407, IssueDrawCommandsStart=744389978806523, SwapBuffers=744389988990523, FrameCompleted=744389990716984,
+DequeueBufferDuration=6192731, QueueBufferDuration=1171769, GpuCompleted=744389990716984, SwapBuffersCompleted=744389990442023, DisplayPresentTime=0,CommandSubmissionCompleted=744389988990523, 
+[ +205 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +39 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +22 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[ +288 ms] D/AUDIO_ROUTE( 6854): 2 
+[  +76 ms] D/BT_STATUS( 6854): false 
+[   +5 ms] D/AUDIO_ROUTE( 6854): source=enforce-route-phone-current route=PHONE preferred=PHONE enforce=true
+[   +8 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +7 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+1178 ms] I/tooth_call_song( 6854): Background concurrent mark compact GC freed 20MB AllocSpace bytes, 0(0B) LOS objects, 46% free, 27MB/51MB, 
+paused 554us,5.076ms total 312.731ms
+[ +407 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +13 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +4 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+1468 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +9 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +10 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +6 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[   +9 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true 
+[+1453 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+1676 ms] I/InsetsSourceConsumer( 6854): applyRequestedVisibilityToControl: visible=false, type=ime, 
+host=com.example.app_flu_bluetooth_call_song/com.example.app_flu_bluetooth_call_song.MainActivity
+[+3386 ms] I/tooth_call_song( 6854): Background concurrent mark compact GC freed 18MB AllocSpace bytes, 0(0B) LOS objects, 42% free, 32MB/56MB, 
+paused 220us,2.948ms total 145.668ms
+[ +184 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[  +16 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[  +11 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[ +534 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +14 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +7 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[+1993 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+2208 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[  +13 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[   +6 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=false a2dp=true
+[ +721 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[  +24 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +3 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+1432 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[  +15 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true 
+[  +12 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok 
+[   +5 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+1660 ms] I/tooth_call_song( 6854): Background concurrent mark compact GC freed 18MB AllocSpace bytes, 0(0B) LOS objects, 38% free, 37MB/61MB, 
+paused 229us,2.650ms total 150.968ms
+[+7836 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+10205 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=true a2dp=true 
+[+2355 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied 
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true 
+[+1262 ms] I/tooth_call_song( 6854): Background concurrent mark compact GC freed 22MB AllocSpace bytes, 0(0B) LOS objects, 37% free, 39MB/63MB, 
+paused 227us,2.530ms total 152.575ms
+[+2064 ms] D/VRI[MainActivity]@3254941( 6854): mThreadedRenderer.initializeIfNeeded()#2 mSurface={isValid=true 0xb4000070b8962800} 
+[  +10 ms] D/InputMethodManagerUtils( 6854): startInputInner - Id : 0
+[   +5 ms] I/InputMethodManager( 6854): startInputInner - IInputMethodManagerGlobalInvoker.startInputOrWindowGainedFocus
+[  +12 ms] D/InputTransport( 6854): Input channel constructed: 'ClientS', fd=178
+[+14033 ms] D/MEDIA_KEEPALIVE( 6854): focus-during-call granted=true a2dp=true
+[+6924 ms] D/BT_SPLIT( 6854): Pinned MediaPlayer → A2DP: BT-C21
+[   +8 ms] D/BT_MEDIA_FALLBACK( 6854): api28+ setPreferredDevice pin applied
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ BT output/profile detected, applying A2DP route nudge
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ set isBluetoothA2dpOn=true
+[        ] D/BT_MEDIA_FALLBACK( 6854): api31+ reflection setBluetoothA2dpOn(true) ok
+[   +1 ms] D/BT_MEDIA_FALLBACK( 6854): api31+ applied=true
+[+13341 ms] I/tooth_call_song( 6854): Background concurrent mark compact GC freed 18MB AllocSpace bytes, 0(0B) LOS objects, 34% free, 44MB/68MB,     
+paused 251us,2.312ms total 110.910ms
+[+9398 ms] Service protocol connection closed.
+[   +5 ms] Lost connection to device.
+[  +28 ms] DevFS: Deleting filesystem on the device
+(file:///data/user/0/com.example.app_flu_bluetooth_call_song/code_cache/app_flu_bluetooth_call_songYMOSAQ/app_flu_bluetooth_call_song/)
+[  +12 ms] DevFS: Deleted filesystem on the device
+(file:///data/user/0/com.example.app_flu_bluetooth_call_song/code_cache/app_flu_bluetooth_call_songYMOSAQ/app_flu_bluetooth_call_song/)
+[ +153 ms] "flutter run" took 36,73,509ms.
+[ +126 ms] Running 3 shutdown hooks
+[ +107 ms] Shutdown hooks complete
+[ +455 ms] exiting with code 0
+PS D:\app_flu_bluetooth_call_song>  
